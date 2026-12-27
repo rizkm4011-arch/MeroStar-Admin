@@ -76,6 +76,11 @@
       color: white;
     }
 
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -105,7 +110,9 @@
       <h1>MeroStar</h1>
       <h2>لوحة تحكم الإدارة</h2>
       <p class="muted">سجل الدخول بحساب المدير الرئيسي للمتابعة.</p>
-      <button onclick="loginWithGoogle()">تسجيل الدخول باستخدام Google</button>
+      <button id="googleLoginButton" onclick="loginWithGoogle()">
+        تسجيل الدخول باستخدام Google
+      </button>
       <p id="loginMessage" class="muted"></p>
     </div>
   </section>
@@ -121,8 +128,12 @@
     <div class="card panel" style="max-width:420px;text-align:center">
       <div class="symbol">🔒</div>
       <h2>غير مسموح بالدخول</h2>
-      <p id="deniedMessage" class="muted">هذا الحساب ليس لديه صلاحية المدير الرئيسي.</p>
-      <button class="secondary" onclick="logout()">تسجيل الخروج</button>
+      <p id="deniedMessage" class="muted">
+        هذا الحساب ليس لديه صلاحية المدير الرئيسي.
+      </p>
+      <button class="secondary" onclick="logout()">
+        تسجيل الخروج
+      </button>
     </div>
   </section>
 
@@ -132,31 +143,39 @@
         <h1>⭐ MeroStar Admin</h1>
         <p class="muted">لوحة تحكم المدير الرئيسي</p>
         <p id="adminEmail" class="muted"></p>
-        <button class="secondary" onclick="logout()">تسجيل الخروج</button>
+        <button class="secondary" onclick="logout()">
+          تسجيل الخروج
+        </button>
       </div>
 
       <h2>الإدارة الرئيسية</h2>
+
       <div class="grid">
         <div class="card menu-card" onclick="showPage('إدارة المستخدمين')">
           <div class="symbol">👥</div>
           <h3>المستخدمون</h3>
         </div>
+
         <div class="card menu-card" onclick="showPage('إدارة المشرفين')">
           <div class="symbol">🛡️</div>
           <h3>المشرفون</h3>
         </div>
+
         <div class="card menu-card" onclick="showPage('إدارة الغرف')">
           <div class="symbol">🎙️</div>
           <h3>الغرف</h3>
         </div>
+
         <div class="card menu-card" onclick="showPage('المستويات')">
           <div class="symbol">🏆</div>
           <h3>المستويات</h3>
         </div>
+
         <div class="card menu-card" onclick="showPage('الأرصدة')">
           <div class="symbol">💰</div>
           <h3>الأرصدة</h3>
         </div>
+
         <div class="card menu-card" onclick="showPage('سجل العمليات')">
           <div class="symbol">📋</div>
           <h3>سجل العمليات</h3>
@@ -165,17 +184,26 @@
 
       <div id="pageContent" class="card hidden">
         <h2 id="pageTitle"></h2>
-        <p class="muted">هذا القسم قيد التجهيز. لا توجد عمليات تعديل مفعلة حاليًا.</p>
+        <p class="muted">
+          هذا القسم قيد التجهيز. لا توجد عمليات تعديل مفعلة حاليًا.
+        </p>
         <button class="secondary" onclick="closePage()">رجوع</button>
       </div>
     </div>
   </section>
   <script>
     const SUPABASE_URL = 'https://oywbtdrlvhqdlaufiwnk.supabase.co';
-
     const SUPABASE_KEY = 'sb_publishable_8b154KtvJvVa524NbpAQqg_1ZX6lb6E';
 
-    const supabase = window.supabase.createClient(
+    const loginMessage = document.getElementById('loginMessage');
+
+    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+      loginMessage.textContent =
+        'تعذر تحميل مكتبة الاتصال. حدّث الصفحة وحاول مرة أخرى.';
+      throw new Error('Supabase JS library failed to load.');
+    }
+
+    const supabaseClient = window.supabase.createClient(
       SUPABASE_URL,
       SUPABASE_KEY
     );
@@ -187,7 +215,7 @@
       'adminPanel'
     ];
 
-    let checkingSession = false;
+    let authCheckId = 0;
 
     function showScreen(screenId) {
       screens.forEach(id => {
@@ -199,7 +227,7 @@
 
     function showLogin(message = '') {
       showScreen('loginScreen');
-      document.getElementById('loginMessage').textContent = message;
+      loginMessage.textContent = message;
     }
 
     function showDenied(message) {
@@ -207,27 +235,42 @@
       showScreen('deniedScreen');
     }
 
-    async function loginWithGoogle() {
-      document.getElementById('loginMessage').textContent = 'جاري تحويلك إلى Google...';
+    window.loginWithGoogle = async function () {
+      loginMessage.textContent = 'جاري تحويلك إلى Google...';
 
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'google',
-        options: {
-          redirectTo: window.location.origin + window.location.pathname
+      try {
+        const { error } = await supabaseClient.auth.signInWithOAuth({
+          provider: 'google',
+          options: {
+            redirectTo: window.location.origin + window.location.pathname
+          }
+        });
+
+        if (error) {
+          loginMessage.textContent =
+            'تعذر تسجيل الدخول: ' + error.message;
         }
-      });
+      } catch (error) {
+        loginMessage.textContent =
+          'حدث خطأ أثناء بدء تسجيل الدخول: ' +
+          (error?.message || String(error));
+      }
+    };
 
-      if (error) {
-        document.getElementById('loginMessage').textContent =
-          'تعذر تسجيل الدخول: ' + error.message;
+    async function logout() {
+      try {
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) throw error;
+
+        showLogin('تم تسجيل الخروج.');
+      } catch (error) {
+        showLogin(
+          'تعذر تسجيل الخروج: ' + (error?.message || String(error))
+        );
       }
     }
 
-    async function logout() {
-      await supabase.auth.signOut();
-      showLogin('تم تسجيل الخروج.');
-    }
-  
     async function verifySession(session) {
       const checkId = ++authCheckId;
 
@@ -238,31 +281,37 @@
 
       showScreen('loadingScreen');
 
-      const { data, error } = await supabase
-        .from('merostar_admins')
-        .select('role')
-        .eq('user_id', session.user.id)
-        .maybeSingle();
+      try {
+        const { data, error } = await supabaseClient
+          .from('merostar_admins')
+          .select('role')
+          .eq('user_id', session.user.id)
+          .maybeSingle();
 
-      if (checkId !== authCheckId) return;
+        if (checkId !== authCheckId) return;
 
-      if (error) {
-        showDenied('تعذر التحقق من الصلاحيات. حاول تسجيل الدخول مرة أخرى.');
-        return;
+        if (error) {
+          showDenied('تعذر التحقق من الصلاحيات: ' + error.message);
+          return;
+        }
+
+        if (!data || data.role !== 'owner') {
+          showDenied('هذا الحساب ليس لديه صلاحية المدير الرئيسي.');
+          return;
+        }
+
+        document.getElementById('adminEmail').textContent =
+          session.user.email || '';
+
+        showScreen('adminPanel');
+      } catch (error) {
+        if (checkId !== authCheckId) return;
+
+        showDenied(
+          'حدث خطأ أثناء التحقق: ' + (error?.message || String(error))
+        );
       }
-
-      if (!data || data.role !== 'owner') {
-        showDenied('هذا الحساب ليس لديه صلاحية المدير الرئيسي.');
-        return;
-      }
-
-      document.getElementById('adminEmail').textContent =
-        session.user.email || '';
-
-      showScreen('adminPanel');
     }
-
-    let authCheckId = 0;
 
     function showPage(title) {
       document.getElementById('pageTitle').textContent = title;
@@ -273,7 +322,7 @@
       document.getElementById('pageContent').classList.add('hidden');
     }
 
-    supabase.auth.onAuthStateChange((_event, session) => {
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
       setTimeout(() => {
         verifySession(session);
       }, 0);
@@ -282,18 +331,23 @@
     async function startApp() {
       showScreen('loadingScreen');
 
-      const { data, error } = await supabase.auth.getSession();
+      try {
+        const { data, error } = await supabaseClient.auth.getSession();
 
-      if (error) {
-        showLogin('تعذر قراءة جلسة الدخول. حاول مرة أخرى.');
-        return;
+        if (error) {
+          showLogin('تعذر قراءة جلسة الدخول: ' + error.message);
+          return;
+        }
+
+        await verifySession(data.session);
+      } catch (error) {
+        showLogin(
+          'حدث خطأ أثناء بدء التطبيق: ' + (error?.message || String(error))
+        );
       }
-
-      await verifySession(data.session);
     }
-        startApp();
+
+    startApp();
   </script>
 </body>
 </html>
-
-

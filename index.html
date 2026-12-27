@@ -1,496 +1,298 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MeroStar Admin</title>
-
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: Arial, sans-serif;
     }
 
     body {
-      background: #100b19;
+      margin: 0;
+      background: #101522;
       color: #fff;
       min-height: 100vh;
     }
 
-    .layout {
-      display: flex;
+    .screen {
+      display: none;
       min-height: 100vh;
+      padding: 24px 16px;
     }
 
-    .sidebar {
-      width: 250px;
-      background: #1c1229;
-      border-left: 1px solid #342344;
-      padding: 25px 16px;
-      flex-shrink: 0;
-    }
-
-    .brand {
-      text-align: center;
-      padding: 12px 5px 30px;
-      border-bottom: 1px solid #392747;
-      margin-bottom: 25px;
-    }
-
-    .brand h2 {
-      color: #f3c45d;
-      font-size: 23px;
-      margin-bottom: 8px;
-    }
-
-    .brand p {
-      color: #a99bb8;
-      font-size: 12px;
-    }
-
-    .menu-title {
-      color: #88799a;
-      font-size: 11px;
-      margin: 20px 12px 10px;
-    }
-
-    .menu button {
-      width: 100%;
-      border: 0;
-      background: transparent;
-      color: #c9bdd5;
-      padding: 14px 12px;
-      text-align: right;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 14px;
-      margin-bottom: 5px;
-    }
-
-    .menu button.active,
-    .menu button:hover {
-      background: #38234f;
-      color: #f3c45d;
-    }
-
-    .main {
-      flex: 1;
-      min-width: 0;
-      padding: 25px;
-    }
-
-    .topbar {
+    .active {
       display: flex;
+    }
+
+    .center {
       align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 30px;
+      justify-content: center;
+      flex-direction: column;
     }
 
-    .topbar h1 {
-      font-size: 23px;
-      margin-bottom: 7px;
-    }
-
-    .subtitle {
-      color: #a99bb8;
-      font-size: 13px;
-    }
-
-    .owner {
-      background: #30203e;
-      border: 1px solid #604a70;
-      color: #f3c45d;
-      padding: 10px 15px;
-      border-radius: 30px;
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .welcome {
-      background: linear-gradient(120deg, #39214f, #21142f);
-      border: 1px solid #51366a;
-      border-radius: 18px;
-      padding: 25px;
-      margin-bottom: 25px;
-    }
-
-    .welcome h2 {
-      color: #f3c45d;
-      font-size: 21px;
-      margin-bottom: 12px;
-    }
-
-    .welcome p {
-      color: #d2c6dc;
-      font-size: 13px;
-      line-height: 1.9;
-    }
-
-    .section-heading {
-      font-size: 17px;
-      margin: 28px 0 16px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 15px;
+    .panel {
+      width: 100%;
+      max-width: 900px;
+      margin: auto;
     }
 
     .card {
-      background: #1c1426;
-      border: 1px solid #392747;
-      border-radius: 15px;
-      padding: 20px;
-      cursor: pointer;
-      transition: 0.2s;
-      min-height: 125px;
-    }
-
-    .card:hover {
-      border-color: #b58b48;
-      transform: translateY(-2px);
-    }
-
-    .card .symbol {
-      font-size: 25px;
-      margin-bottom: 13px;
-    }
-
-    .card h3 {
-      font-size: 15px;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: #a99bb8;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .status {
-      margin-top: 30px;
-      padding: 18px;
-      background: #1c1426;
-      border: 1px solid #392747;
+      background: #1c2638;
+      border: 1px solid #344158;
       border-radius: 14px;
+      padding: 20px;
+      margin: 12px 0;
     }
 
-    .status h3 {
-      font-size: 15px;
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+
+    .muted {
+      color: #aab6ca;
+      line-height: 1.7;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #e6b94f;
+      color: #172033;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    button.secondary {
+      background: #344158;
+      color: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .menu-card {
+      cursor: pointer;
+      text-align: center;
+      min-height: 110px;
+    }
+
+    .symbol {
+      font-size: 28px;
       margin-bottom: 10px;
     }
 
-    .status p {
-      color: #a99bb8;
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    .page-message {
-      display: none;
-      background: #1c1426;
-      border: 1px solid #392747;
-      border-radius: 15px;
-      padding: 25px;
-      margin-top: 20px;
-    }
-
-    .page-message h2 {
-      color: #f3c45d;
-      margin-bottom: 12px;
-      font-size: 19px;
-    }
-
-    .page-message p {
-      color: #b9adca;
-      line-height: 1.9;
-      font-size: 13px;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: #38234f;
-      color: #fff;
-      border: 0;
-      padding: 10px 13px;
-      border-radius: 9px;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    @media (min-width: 850px) {
-      .cards {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 650px) {
-      .layout {
-        display: block;
-      }
-
-      .sidebar {
-        display: none;
-        width: 100%;
-        border-left: 0;
-        border-bottom: 1px solid #342344;
-      }
-
-      .sidebar.open {
-        display: block;
-      }
-
-      .main {
-        padding: 18px 13px;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      .topbar h1 {
-        font-size: 18px;
-      }
-
-      .welcome {
-        padding: 20px 16px;
-      }
-
-      .cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .card {
-        padding: 15px 12px;
-        min-height: 120px;
-      }
-
-      .owner {
-        font-size: 10px;
-        padding: 9px 11px;
-      }
-    }
-
-    @media (max-width: 350px) {
-      .cards {
-        grid-template-columns: 1fr;
-      }
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
-
 <body>
+  <section id="loginScreen" class="screen center active">
+    <div class="card panel" style="max-width:420px;text-align:center">
+      <div class="symbol">⭐</div>
+      <h1>MeroStar</h1>
+      <h2>لوحة تحكم الإدارة</h2>
+      <p class="muted">سجل الدخول بحساب المدير الرئيسي للمتابعة.</p>
+      <button onclick="loginWithGoogle()">تسجيل الدخول باستخدام Google</button>
+      <p id="loginMessage" class="muted"></p>
+    </div>
+  </section>
 
-  <div class="layout">
+  <section id="loadingScreen" class="screen center">
+    <div class="card" style="text-align:center">
+      <h2>جاري التحقق...</h2>
+      <p class="muted">يرجى الانتظار</p>
+    </div>
+  </section>
 
-    <aside class="sidebar" id="sidebar">
+  <section id="deniedScreen" class="screen center">
+    <div class="card panel" style="max-width:420px;text-align:center">
+      <div class="symbol">🔒</div>
+      <h2>غير مسموح بالدخول</h2>
+      <p id="deniedMessage" class="muted">هذا الحساب ليس لديه صلاحية المدير الرئيسي.</p>
+      <button class="secondary" onclick="logout()">تسجيل الخروج</button>
+    </div>
+  </section>
 
-      <div class="brand">
-        <h2>✦ MeroStar ✦</h2>
-        <p>لوحة الإدارة والتحكم</p>
+  <section id="adminPanel" class="screen">
+    <div class="panel">
+      <div class="card">
+        <h1>⭐ MeroStar Admin</h1>
+        <p class="muted">لوحة تحكم المدير الرئيسي</p>
+        <p id="adminEmail" class="muted"></p>
+        <button class="secondary" onclick="logout()">تسجيل الخروج</button>
       </div>
 
-      <div class="menu">
-
-        <div class="menu-title">القائمة الرئيسية</div>
-
-        <button class="active" onclick="showPage('الرئيسية', this)">
-          🏠 الرئيسية
-        </button>
-
-        <button onclick="showPage('إدارة المستخدمين', this)">
-          👥 إدارة المستخدمين
-        </button>
-
-        <button onclick="showPage('الأرصدة والعملات', this)">
-          💎 الأرصدة والعملات
-        </button>
-
-        <button onclick="showPage('المستويات', this)">
-          🏆 المستويات
-        </button>
-
-        <button onclick="showPage('VIP والشارات', this)">
-          👑 VIP والشارات
-        </button>
-
-        <div class="menu-title">إدارة النظام</div>
-
-        <button onclick="showPage('إدارة المشرفين', this)">
-          🛡️ إدارة المشرفين
-        </button>
-
-        <button onclick="showPage('الغرف', this)">
-          🎙️ إدارة الغرف
-        </button>
-
-        <button onclick="showPage('الحظر', this)">
-          🚫 الحظر
-        </button>
-
-        <button onclick="showPage('سجل العمليات', this)">
-          📋 سجل العمليات
-        </button>
-
-        <button onclick="showPage('الإعدادات', this)">
-          ⚙️ الإعدادات
-        </button>
-
+      <h2>الإدارة الرئيسية</h2>
+      <div class="grid">
+        <div class="card menu-card" onclick="showPage('إدارة المستخدمين')">
+          <div class="symbol">👥</div>
+          <h3>المستخدمون</h3>
+        </div>
+        <div class="card menu-card" onclick="showPage('إدارة المشرفين')">
+          <div class="symbol">🛡️</div>
+          <h3>المشرفون</h3>
+        </div>
+        <div class="card menu-card" onclick="showPage('إدارة الغرف')">
+          <div class="symbol">🎙️</div>
+          <h3>الغرف</h3>
+        </div>
+        <div class="card menu-card" onclick="showPage('المستويات')">
+          <div class="symbol">🏆</div>
+          <h3>المستويات</h3>
+        </div>
+        <div class="card menu-card" onclick="showPage('الأرصدة')">
+          <div class="symbol">💰</div>
+          <h3>الأرصدة</h3>
+        </div>
+        <div class="card menu-card" onclick="showPage('سجل العمليات')">
+          <div class="symbol">📋</div>
+          <h3>سجل العمليات</h3>
+        </div>
       </div>
-    </aside>
 
-    <main class="main">
-
-      <header class="topbar">
-
-        <div>
-          <h1 id="pageTitle">لوحة التحكم الرئيسية</h1>
-          <p class="subtitle">إدارة تطبيق MeroStar</p>
-        </div>
-
-        <div style="display:flex;align-items:center;gap:10px">
-          <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-          <div class="owner">👑 المدير الرئيسي</div>
-        </div>
-
-      </header>
-
-      <section id="homePage">
-
-        <div class="welcome">
-          <h2>مرحباً بك في MeroStar Admin</h2>
-          <p>
-            لوحة التحكم الرئيسية لإدارة التطبيق والمستخدمين
-            والمشرفين والغرف والصلاحيات.
-            <br>
-            جميع أقسام الإدارة ستعمل بعد ربطها بقاعدة البيانات
-            وتأمين العمليات.
-          </p>
-        </div>
-
-        <h3 class="section-heading">أقسام الإدارة</h3>
-
-        <div class="cards">
-
-          <div class="card" onclick="showPage('إدارة المستخدمين')">
-            <div class="symbol">👥</div>
-            <h3>المستخدمون</h3>
-            <p>البحث عن الحسابات وإدارة بياناتها.</p>
-          </div>
-
-          <div class="card" onclick="showPage('الأرصدة والعملات')">
-            <div class="symbol">💎</div>
-            <h3>الأرصدة والعملات</h3>
-            <p>إدارة الأرصدة والمعاملات.</p>
-          </div>
-
-          <div class="card" onclick="showPage('المستويات')">
-            <div class="symbol">🏆</div>
-            <h3>المستويات</h3>
-            <p>مستويات الثروة والألعاب.</p>
-          </div>
-
-          <div class="card" onclick="showPage('VIP والشارات')">
-            <div class="symbol">👑</div>
-            <h3>VIP والشارات</h3>
-            <p>إدارة العضويات والشارات.</p>
-          </div>
-
-          <div class="card" onclick="showPage('إدارة المشرفين')">
-            <div class="symbol">🛡️</div>
-            <h3>المشرفون</h3>
-            <p>إضافة مشرفين وتحديد صلاحياتهم.</p>
-          </div>
-
-          <div class="card" onclick="showPage('الغرف')">
-            <div class="symbol">🎙️</div>
-            <h3>الغرف</h3>
-            <p>متابعة وإدارة غرف التطبيق.</p>
-          </div>
-
-          <div class="card" onclick="showPage('الحظر')">
-            <div class="symbol">🚫</div>
-            <h3>الحظر</h3>
-            <p>إدارة حالات الحظر.</p>
-          </div>
-
-          <div class="card" onclick="showPage('سجل العمليات')">
-            <div class="symbol">📋</div>
-            <h3>سجل العمليات</h3>
-            <p>مراجعة العمليات الإدارية.</p>
-          </div>
-
-          <div class="card" onclick="showPage('الإعدادات')">
-            <div class="symbol">⚙️</div>
-            <h3>الإعدادات</h3>
-            <p>إعدادات لوحة التحكم والتطبيق.</p>
-          </div>
-
-        </div>
-
-        <div class="status">
-          <h3>حالة لوحة التحكم</h3>
-          <p>
-            الواجهة الأولية جاهزة للتصميم.
-            <br>
-            اتصال قاعدة البيانات: لم يتم الربط بعد.
-            <br>
-            تسجيل دخول المدير: لم يتم تفعيله بعد.
-          </p>
-        </div>
-
-      </section>
-
-      <section class="page-message" id="otherPage">
-        <h2 id="otherTitle"></h2>
-        <p>
-          هذا القسم جاهز لإضافة وظائفه وربطه بقاعدة البيانات
-          بعد تجهيز تسجيل الدخول والصلاحيات.
-          <br><br>
-          لن يتم تنفيذ أي تعديل على حسابات المستخدمين
-          قبل تأمين الاتصال والتحقق من صلاحيات المدير.
-        </p>
-      </section>
-
-    </main>
-  </div>
-
+      <div id="pageContent" class="card hidden">
+        <h2 id="pageTitle"></h2>
+        <p class="muted">هذا القسم قيد التجهيز. لا توجد عمليات تعديل مفعلة حاليًا.</p>
+        <button class="secondary" onclick="closePage()">رجوع</button>
+      </div>
+    </div>
+  </section>
   <script>
-    function toggleMenu() {
-      document.getElementById('sidebar').classList.toggle('open');
-    }
+    const SUPABASE_URL = 'https://oywbtdrlvhqdlaufiwnk.supabase.co';
 
-    function showPage(title, button) {
-      document.getElementById('pageTitle').textContent = title;
+    const SUPABASE_KEY = 'sb_publishable_8b154KtvJvVa524NbpAQqg_1ZX6lb6E';
 
-      const home = document.getElementById('homePage');
-      const other = document.getElementById('otherPage');
+    const supabase = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-      if (title === 'الرئيسية') {
-        home.style.display = 'block';
-        other.style.display = 'none';
-      } else {
-        home.style.display = 'none';
-        other.style.display = 'block';
-        document.getElementById('otherTitle').textContent = title;
-      }
+    const screens = [
+      'loginScreen',
+      'loadingScreen',
+      'deniedScreen',
+      'adminPanel'
+    ];
 
-      document.querySelectorAll('.menu button').forEach(function(item) {
-        item.classList.remove('active');
+    let checkingSession = false;
+
+    function showScreen(screenId) {
+      screens.forEach(id => {
+        document.getElementById(id).classList.remove('active');
       });
 
-      if (button) {
-        button.classList.add('active');
+      document.getElementById(screenId).classList.add('active');
+    }
+
+    function showLogin(message = '') {
+      showScreen('loginScreen');
+      document.getElementById('loginMessage').textContent = message;
+    }
+
+    function showDenied(message) {
+      document.getElementById('deniedMessage').textContent = message;
+      showScreen('deniedScreen');
+    }
+
+    async function loginWithGoogle() {
+      document.getElementById('loginMessage').textContent = 'جاري تحويلك إلى Google...';
+
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin + window.location.pathname
+        }
+      });
+
+      if (error) {
+        document.getElementById('loginMessage').textContent =
+          'تعذر تسجيل الدخول: ' + error.message;
+      }
+    }
+
+    async function logout() {
+      await supabase.auth.signOut();
+      showLogin('تم تسجيل الخروج.');
+    }
+  
+    async function verifySession(session) {
+      const checkId = ++authCheckId;
+
+      if (!session) {
+        showLogin();
+        return;
       }
 
-      document.getElementById('sidebar').classList.remove('open');
-    }
-  </script>
+      showScreen('loadingScreen');
 
+      const { data, error } = await supabase
+        .from('merostar_admins')
+        .select('role')
+        .eq('user_id', session.user.id)
+        .maybeSingle();
+
+      if (checkId !== authCheckId) return;
+
+      if (error) {
+        showDenied('تعذر التحقق من الصلاحيات. حاول تسجيل الدخول مرة أخرى.');
+        return;
+      }
+
+      if (!data || data.role !== 'owner') {
+        showDenied('هذا الحساب ليس لديه صلاحية المدير الرئيسي.');
+        return;
+      }
+
+      document.getElementById('adminEmail').textContent =
+        session.user.email || '';
+
+      showScreen('adminPanel');
+    }
+
+    let authCheckId = 0;
+
+    function showPage(title) {
+      document.getElementById('pageTitle').textContent = title;
+      document.getElementById('pageContent').classList.remove('hidden');
+    }
+
+    function closePage() {
+      document.getElementById('pageContent').classList.add('hidden');
+    }
+
+    supabase.auth.onAuthStateChange((_event, session) => {
+      setTimeout(() => {
+        verifySession(session);
+      }, 0);
+    });
+
+    async function startApp() {
+      showScreen('loadingScreen');
+
+      const { data, error } = await supabase.auth.getSession();
+
+      if (error) {
+        showLogin('تعذر قراءة جلسة الدخول. حاول مرة أخرى.');
+        return;
+      }
+
+      await verifySession(data.session);
+    }
+        startApp();
+  </script>
 </body>
 </html>
+

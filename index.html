@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -22,7 +23,7 @@
     .screen {
       display: none;
       min-height: 100vh;
-      padding: 24px 16px;
+      padding: 20px 12px;
     }
 
     .active {
@@ -37,7 +38,7 @@
 
     .panel {
       width: 100%;
-      max-width: 900px;
+      max-width: 1000px;
       margin: auto;
     }
 
@@ -45,7 +46,7 @@
       background: #1c2638;
       border: 1px solid #344158;
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
       margin: 12px 0;
     }
 
@@ -55,20 +56,20 @@
 
     .muted {
       color: #aab6ca;
-      line-height: 1.7;
+      line-height: 1.8;
     }
 
     button {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border: 0;
       border-radius: 10px;
       background: #e6b94f;
       color: #172033;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       cursor: pointer;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     button.secondary {
@@ -82,40 +83,109 @@
     }
 
     button:disabled {
-      opacity: 0.6;
+      opacity: .6;
       cursor: wait;
     }
 
-    input {
+    input, textarea, select {
       width: 100%;
-      padding: 14px;
-      margin-top: 10px;
+      padding: 13px;
+      margin-top: 9px;
       border: 1px solid #52617a;
       border-radius: 10px;
       background: #101522;
       color: white;
-      font-size: 16px;
+      font-size: 15px;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
-    }
-
-    .menu-card {
-      cursor: pointer;
-      text-align: center;
+    textarea {
       min-height: 110px;
+      resize: vertical;
     }
 
-    .symbol {
-      font-size: 28px;
-      margin-bottom: 10px;
+    label {
+      display: block;
+      margin-top: 14px;
+      color: #e6b94f;
     }
 
     .hidden {
       display: none !important;
+    }
+
+    /* رأس لوحة التحكم */
+
+    .admin-header {
+      background: linear-gradient(135deg, #26364d, #1c2638);
+      border: 1px solid #52617a;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .admin-header h1 {
+      color: #e6b94f;
+      margin-bottom: 8px;
+    }
+
+    /* بطاقات الأقسام */
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 15px 0 20px;
+    }
+
+    .menu-card {
+      background: #1c2638;
+      border: 1px solid #344158;
+      border-radius: 13px;
+      padding: 13px 6px;
+      min-height: 105px;
+      text-align: center;
+      cursor: pointer;
+      transition: .2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-card:active {
+      transform: scale(.96);
+    }
+
+    .menu-card.selected {
+      border: 2px solid #e6b94f;
+      background: #293750;
+    }
+
+    .menu-card h3 {
+      font-size: 13px;
+      margin: 5px 0 0;
+    }
+
+    .symbol {
+      font-size: 27px;
+      margin-bottom: 5px;
+    }
+
+    /* محتوى الأقسام */
+
+    .page-content {
+      background: #1c2638;
+      border: 1px solid #344158;
+      border-radius: 15px;
+      padding: 17px;
+      margin-top: 15px;
+    }
+
+    .page-heading {
+      color: #e6b94f;
+      border-bottom: 1px solid #344158;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .status {
@@ -134,17 +204,13 @@
       line-height: 2;
     }
 
-    .users-toolbar {
-      margin-top: 15px;
-    }
-
     .users-count {
       color: #e6b94f;
       margin: 14px 0;
       font-weight: bold;
     }
 
-    .user-card {
+    .user-card, .agency-card {
       background: #101522;
       border: 1px solid #344158;
       border-radius: 12px;
@@ -154,7 +220,8 @@
       overflow-wrap: anywhere;
     }
 
-    .user-card strong {
+    .user-card strong,
+    .agency-card strong {
       color: #e6b94f;
     }
 
@@ -162,7 +229,15 @@
       display: inline-block;
       background: #26364d;
       border-radius: 7px;
-      padding: 2px 9px;
+      padding: 3px 9px;
+      margin-top: 5px;
+    }
+
+    .agency-status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: #26364d;
       margin-top: 5px;
     }
 
@@ -188,50 +263,64 @@
       min-width: 120px;
     }
 
-    .agency-card {
-      background: #101522;
-      border: 1px solid #344158;
-      border-radius: 12px;
-      padding: 15px;
-      margin-top: 12px;
-      line-height: 2;
-      overflow-wrap: anywhere;
+    .section-divider {
+      border: 0;
+      border-top: 1px solid #344158;
+      margin: 22px 0;
     }
 
-    .agency-card strong {
-      color: #e6b94f;
-    }
-
-    .agency-status {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 7px;
+    .inactive-note {
       background: #26364d;
-      margin-top: 5px;
+      padding: 14px;
+      border-radius: 10px;
+      color: #aab6ca;
+      line-height: 1.8;
+      margin-top: 12px;
     }
 
     @media (max-width: 480px) {
       .screen {
-        padding: 14px 10px;
+        padding: 12px 9px;
       }
 
       .card {
-        padding: 15px;
+        padding: 14px;
+      }
+
+      .section-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .menu-card {
+        min-height: 90px;
+        padding: 9px 3px;
+      }
+
+      .menu-card h3 {
+        font-size: 11px;
+      }
+
+      .symbol {
+        font-size: 24px;
       }
     }
   </style>
 </head>
 
 <body>
-    <section id="loginScreen" class="screen center active">
+
+  <section id="loginScreen" class="screen center active">
     <div class="card panel" style="max-width:420px;text-align:center">
       <div class="symbol">⭐</div>
       <h1>MeroStar</h1>
       <h2>لوحة تحكم الإدارة</h2>
       <p class="muted">سجل الدخول بحساب المدير الرئيسي للمتابعة.</p>
-      <button id="googleLoginButton" onclick="loginWithGoogle()">
+
+      <button onclick="loginWithGoogle()">
         تسجيل الدخول باستخدام Google
       </button>
+
       <p id="loginMessage" class="muted"></p>
     </div>
   </section>
@@ -259,7 +348,8 @@
   <section id="adminPanel" class="screen">
     <div class="panel">
 
-      <div class="card">
+      <!-- سيأتي باقي لوحة التحكم في الجزء التالي -->
+      <div class="admin-header">
         <h1>⭐ MeroStar Admin</h1>
         <p class="muted">لوحة تحكم المدير الرئيسي</p>
         <p id="adminEmail" class="muted"></p>
@@ -270,58 +360,80 @@
 
       <h2>الإدارة الرئيسية</h2>
 
-      <div class="grid">
-        <div class="card menu-card" onclick="showPage('إدارة المستخدمين')">
+      <div class="section-grid">
+
+        <div class="menu-card" onclick="showPage('إدارة المستخدمين', this)">
           <div class="symbol">👥</div>
           <h3>المستخدمون</h3>
         </div>
 
-        <div class="card menu-card" onclick="showPage('إدارة المشرفين')">
+        <div class="menu-card" onclick="showPage('إدارة المشرفين', this)">
           <div class="symbol">🛡️</div>
           <h3>المشرفون</h3>
         </div>
 
-        <div class="card menu-card" onclick="showPage('إدارة الغرف')">
+        <div class="menu-card" onclick="showPage('إدارة الغرف', this)">
           <div class="symbol">🎙️</div>
           <h3>الغرف</h3>
         </div>
 
-        <div class="card menu-card" onclick="showPage('المستويات')">
+        <div class="menu-card" onclick="showPage('المستويات', this)">
           <div class="symbol">🏆</div>
           <h3>المستويات</h3>
         </div>
 
-        <div class="card menu-card" onclick="showPage('الأرصدة')">
+        <div class="menu-card" onclick="showPage('الأرصدة', this)">
           <div class="symbol">💰</div>
           <h3>الأرصدة</h3>
         </div>
 
-        <div class="card menu-card" onclick="showPage('سجل العمليات')">
+        <div class="menu-card" onclick="showPage('سجل العمليات', this)">
           <div class="symbol">📋</div>
           <h3>سجل العمليات</h3>
         </div>
 
-        <div class="card menu-card" onclick="showPage('الوكالات')">
+        <div class="menu-card" onclick="showPage('الوكالات', this)">
           <div class="symbol">🏢</div>
           <h3>الوكالات</h3>
         </div>
+
+        <div class="menu-card" onclick="showPage('إدارة الحظر', this)">
+          <div class="symbol">🚫</div>
+          <h3>الحظر</h3>
+        </div>
+
+        <div class="menu-card" onclick="showPage('الإعلانات والرسائل', this)">
+          <div class="symbol">📢</div>
+          <h3>الإعلانات</h3>
+        </div>
+
+        <div class="menu-card" onclick="showPage('إدارة الإطارات', this)">
+          <div class="symbol">🖼️</div>
+          <h3>الإطارات</h3>
+        </div>
+
+        <div class="menu-card" onclick="showPage('المعرف المميز', this)">
+          <div class="symbol">⭐</div>
+          <h3>المعرف المميز</h3>
+        </div>
+
       </div>
 
-      <div id="pageContent" class="card hidden">
-        <h2 id="pageTitle"></h2>
+      <div id="pageContent" class="page-content hidden">
+
+        <h2 id="pageTitle" class="page-heading"></h2>
 
         <p id="pageDescription" class="muted">
           هذا القسم قيد التجهيز.
         </p>
 
+        <!-- إدارة المستويات -->
+
         <div id="levelsTools" class="hidden">
 
-          <label for="searchPublicId">رقم ID المستخدم</label>
-          <input
-            id="searchPublicId"
-            type="number"
-            placeholder="اكتب ID المستخدم"
-          >
+          <label>رقم ID المستخدم</label>
+          <input id="searchPublicId" type="number"
+            placeholder="اكتب ID المستخدم">
 
           <button id="searchLevelButton" onclick="searchLevelUser()">
             بحث عن المستخدم
@@ -329,17 +441,12 @@
 
           <div id="levelUserInfo" class="user-info hidden">
             <div>اسم المستخدم: <strong id="foundUserName"></strong></div>
-            <div>رقم ID: <strong id="foundUserId"></strong></div>
+            <div>ID: <strong id="foundUserId"></strong></div>
             <div>المستوى الحالي: <strong id="currentUserLevel"></strong></div>
 
-            <label for="newUserLevel">المستوى الجديد</label>
-            <input
-              id="newUserLevel"
-              type="number"
-              min="1"
-              step="1"
-              placeholder="اكتب المستوى الجديد"
-            >
+            <label>المستوى الجديد</label>
+            <input id="newUserLevel" type="number" min="1"
+              placeholder="اكتب المستوى الجديد">
 
             <button id="saveLevelButton" onclick="saveUserLevel()">
               حفظ المستوى الجديد
@@ -348,23 +455,18 @@
 
           <p id="levelMessage" class="status"></p>
         </div>
-                <div id="usersTools" class="hidden">
 
-          <div class="users-toolbar">
-            <input
-              id="searchUsers"
-              type="text"
-              placeholder="ابحث بالاسم أو رقم ID..."
-              oninput="filterUsers()"
-            >
+        <!-- إدارة المستخدمين -->
 
-            <button
-              id="loadUsersButton"
-              onclick="loadUsers()"
-            >
-              🔄 تحديث قائمة المستخدمين
-            </button>
-          </div>
+        <div id="usersTools" class="hidden">
+
+          <input id="searchUsers" type="text"
+            placeholder="ابحث بالاسم أو رقم ID..."
+            oninput="filterUsers()">
+
+          <button id="loadUsersButton" onclick="loadUsers()">
+            🔄 تحديث قائمة المستخدمين
+          </button>
 
           <div id="usersCount" class="users-count">
             عدد المستخدمين: 0
@@ -377,32 +479,23 @@
               اضغط تحديث قائمة المستخدمين لعرض الحسابات.
             </div>
           </div>
-
         </div>
 
-        <!-- قسم الوكالات -->
+        <!-- إدارة الوكالات -->
+
         <div id="agenciesTools" class="hidden">
 
           <h3>🏢 إنشاء وكالة جديدة</h3>
 
-          <label for="agencyName">اسم الوكالة</label>
-          <input
-            id="agencyName"
-            type="text"
-            placeholder="اكتب اسم الوكالة"
-          >
+          <label>اسم الوكالة</label>
+          <input id="agencyName" type="text"
+            placeholder="اكتب اسم الوكالة">
 
-          <label for="agencyOwnerId">ID مالك الوكالة</label>
-          <input
-            id="agencyOwnerId"
-            type="number"
-            placeholder="اكتب ID المستخدم"
-          >
+          <label>ID مالك الوكالة</label>
+          <input id="agencyOwnerId" type="number"
+            placeholder="اكتب ID المستخدم">
 
-          <button
-            id="createAgencyButton"
-            onclick="createAgency()"
-          >
+          <button id="createAgencyButton" onclick="createAgency()">
             إنشاء الوكالة
           </button>
 
@@ -413,15 +506,12 @@
 
           <p id="agencyMessage" class="status"></p>
 
-          <div class="divider"></div>
+          <hr class="section-divider">
 
           <h3>قائمة الوكالات</h3>
 
-          <button
-            id="loadAgenciesButton"
-            class="secondary"
-            onclick="loadAgencies()"
-          >
+          <button id="loadAgenciesButton" class="secondary"
+            onclick="loadAgencies()">
             🔄 تحديث قائمة الوكالات
           </button>
 
@@ -431,691 +521,1229 @@
 
           <div id="agenciesList" class="users-list">
             <div class="empty-message">
-              اضغط تحديث قائمة الوكالات لعرض الوكالات.
+              اضغط تحديث قائمة الوكالات.
+            </div>
+          </div>
+        </div>
+
+        <!-- إدارة الحظر -->
+
+        <div id="bansTools" class="hidden">
+
+          <h3>🚫 حظر مستخدم</h3>
+
+          <label>ID المستخدم</label>
+          <input id="banPublicId" type="number"
+            placeholder="اكتب ID المستخدم">
+
+          <button id="searchBanButton" onclick="searchBanUser()">
+            البحث عن المستخدم
+          </button>
+
+          <div id="banUserInfo" class="user-info hidden">
+            <div>الاسم: <strong id="banUserName"></strong></div>
+            <div>ID: <strong id="banUserFoundId"></strong></div>
+
+            <label>نوع الحظر</label>
+            <select id="banType" onchange="changeBanType()">
+              <option value="temporary">حظر مؤقت</option>
+              <option value="permanent">حظر دائم</option>
+            </select>
+
+            <div id="banDurationBox">
+              <label>مدة الحظر بالساعات</label>
+              <input id="banDuration" type="number"
+                min="1" placeholder="مثال: 24">
+            </div>
+
+            <label>سبب الحظر</label>
+            <textarea id="banReason"
+              placeholder="اكتب سبب الحظر"></textarea>
+
+            <button id="confirmBanButton" class="danger"
+              onclick="createBan()">
+              تأكيد الحظر
+            </button>
+          </div>
+
+          <p id="banMessage" class="status"></p>
+
+          <hr class="section-divider">
+
+          <h3>قائمة المحظورين</h3>
+
+          <button class="secondary" onclick="loadBans()">
+            🔄 تحديث قائمة المحظورين
+          </button>
+
+          <div id="bansList" class="users-list">
+            <div class="empty-message">
+              اضغط تحديث لعرض المحظورين.
+            </div>
+          </div>
+        </div>
+
+        <!-- الإعلانات والرسائل -->
+
+        <div id="announcementsTools" class="hidden">
+
+          <h3>📢 إرسال إعلان عام</h3>
+
+          <label>عنوان الإعلان</label>
+          <input id="announcementTitle" type="text"
+            placeholder="عنوان الرسالة">
+
+          <label>نص الإعلان</label>
+          <textarea id="announcementBody"
+            placeholder="اكتب الرسالة لجميع المستخدمين"></textarea>
+
+          <button id="sendAnnouncementButton"
+            onclick="sendAnnouncement()">
+            إرسال لجميع المستخدمين
+          </button>
+
+          <p id="announcementMessage" class="status"></p>
+
+          <hr class="section-divider">
+
+          <h3>سجل الإعلانات السابقة</h3>
+
+          <button class="secondary" onclick="loadAnnouncements()">
+            تحديث سجل الإعلانات
+          </button>
+
+          <div id="announcementsList" class="users-list">
+            <div class="empty-message">
+              اضغط تحديث لعرض سجل الإعلانات.
+            </div>
+          </div>
+        </div>
+
+        <!-- إدارة الإطارات -->
+
+        <div id="framesTools" class="hidden">
+          <h3>🖼️ إدارة الإطارات</h3>
+
+          <div class="inactive-note">
+            هذا القسم قيد التجهيز وغير مفعل حاليًا.
+            سيتم لاحقًا إضافة الإطارات وربطها بحسابات المستخدمين
+            والتحكم في تفعيلها وإيقافها.
+          </div>
+        </div>
+
+        <!-- المعرف المميز -->
+
+        <div id="specialIdTools" class="hidden">
+
+          <h3>⭐ إضافة معرف مميز</h3>
+
+          <label>ID المستخدم العام</label>
+          <input id="specialPublicId" type="number"
+            placeholder="اكتب ID المستخدم">
+
+          <button id="searchSpecialButton"
+            onclick="searchSpecialUser()">
+            البحث عن المستخدم
+          </button>
+
+          <div id="specialUserInfo" class="user-info hidden">
+
+            <div>الاسم: <strong id="specialUserName"></strong></div>
+            <div>ID: <strong id="specialUserFoundId"></strong></div>
+
+            <label>نوع المعرف</label>
+            <select id="specialType" onchange="changeSpecialType()">
+              <option value="permanent">معرف دائم</option>
+              <option value="temporary">معرف مؤقت</option>
+            </select>
+
+            <label>المعرف المميز</label>
+            <input id="specialValue" type="text"
+              placeholder="اكتب المعرف المميز">
+
+            <div id="specialDurationBox" class="hidden">
+              <label>مدة المعرف بالأيام</label>
+              <input id="specialDuration" type="number"
+                min="1" placeholder="مثال: 30">
+            </div>
+
+            <button id="saveSpecialButton"
+              onclick="saveSpecialId()">
+              حفظ المعرف المميز
+            </button>
+          </div>
+
+          <p id="specialMessage" class="status"></p>
+
+          <hr class="section-divider">
+
+          <h3>قائمة المعرفات المميزة</h3>
+
+          <button class="secondary" onclick="loadSpecialIds()">
+            🔄 تحديث قائمة المعرفات
+          </button>
+
+          <div id="specialIdsList" class="users-list">
+            <div class="empty-message">
+              اضغط تحديث لعرض المعرفات.
             </div>
           </div>
 
         </div>
 
         <button class="secondary" onclick="closePage()">
-          رجوع
+          رجوع للأقسام
         </button>
+
       </div>
     </div>
   </section>
-
-  <script>
-    const SUPABASE_URL =
-      'https://oywbtdrlvhqdlaufiwnk.supabase.co';
-
-    const SUPABASE_KEY =
-      'sb_publishable_8b154KtvJvVa524NbpAQqg_1ZX6lb6E';
-
-    const loginMessage =
-      document.getElementById('loginMessage');
-
-    if (!window.supabase ||
-        typeof window.supabase.createClient !== 'function') {
-      loginMessage.textContent =
-        'تعذر تحميل مكتبة الاتصال. حدّث الصفحة وحاول مرة أخرى.';
-      throw new Error('Supabase JS library failed to load.');
-    }
-
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-    const screens = [
-      'loginScreen',
-      'loadingScreen',
-      'deniedScreen',
-      'adminPanel'
-    ];
-
-    let authCheckId = 0;
-    let selectedUserId = null;
-    let selectedCurrentLevel = null;
-    let allUsers = [];
-    let allAgencies = [];
-    let selectedAgencyOwner = null;
-        function showScreen(screenId) {
-      screens.forEach(id => {
-        document.getElementById(id).classList.remove('active');
-      });
-
-      document.getElementById(screenId).classList.add('active');
-    }
-
-    function showLogin(message = '') {
-      showScreen('loginScreen');
-      loginMessage.textContent = message;
-    }
-
-    function showDenied(message) {
-      document.getElementById('deniedMessage').textContent = message;
-      showScreen('deniedScreen');
-    }
-
-    window.loginWithGoogle = async function () {
-      loginMessage.textContent = 'جاري تحويلك إلى Google...';
-
-      try {
-        const { error } =
-          await supabaseClient.auth.signInWithOAuth({
-            provider: 'google',
-            options: {
-              redirectTo:
-                window.location.origin + window.location.pathname
-            }
-          });
-
-        if (error) {
-          loginMessage.textContent =
-            'تعذر تسجيل الدخول: ' + error.message;
-        }
-      } catch (error) {
-        loginMessage.textContent =
-          'حدث خطأ أثناء بدء تسجيل الدخول: ' +
-          (error?.message || String(error));
-      }
-    };
-
-    async function logout() {
-      try {
-        const { error } = await supabaseClient.auth.signOut();
-
-        if (error) throw error;
-
-        showLogin('تم تسجيل الخروج.');
-      } catch (error) {
-        showLogin(
-          'تعذر تسجيل الخروج: ' +
-          (error?.message || String(error))
-        );
-      }
-    }
-
-    async function verifySession(session) {
-      const checkId = ++authCheckId;
-
-      if (!session) {
-        showLogin();
-        return;
-      }
-
-      showScreen('loadingScreen');
-
-      try {
-        const { data, error } = await supabaseClient
-          .from('merostar_admins')
-          .select('role')
-          .eq('user_id', session.user.id)
-          .maybeSingle();
-
-        if (checkId !== authCheckId) return;
-
-        if (error) {
-          showDenied(
-            'تعذر التحقق من الصلاحيات: ' + error.message
-          );
-          return;
-        }
-
-        if (!data || data.role !== 'owner') {
-          showDenied(
-            'هذا الحساب ليس لديه صلاحية المدير الرئيسي.'
-          );
-          return;
-        }
-
-        document.getElementById('adminEmail').textContent =
-          session.user.email || '';
-
-        showScreen('adminPanel');
-      } catch (error) {
-        if (checkId !== authCheckId) return;
-
-        showDenied(
-          'حدث خطأ أثناء التحقق: ' +
-          (error?.message || String(error))
-        );
-      }
-    }
-
-    function showPage(title) {
-      document.getElementById('pageTitle').textContent = title;
-
-      const isLevels = title === 'المستويات';
-      const isUsers = title === 'إدارة المستخدمين';
-      const isAgencies = title === 'الوكالات';
-
-      document.getElementById('levelsTools')
-        .classList.toggle('hidden', !isLevels);
-
-      document.getElementById('usersTools')
-        .classList.toggle('hidden', !isUsers);
-
-      document.getElementById('agenciesTools')
-        .classList.toggle('hidden', !isAgencies);
-
-      document.getElementById('pageDescription')
-        .classList.toggle(
-          'hidden',
-          isLevels || isUsers || isAgencies
-        );
-
-      document.getElementById('pageContent')
-        .classList.remove('hidden');
-
-      document.getElementById('levelUserInfo')
-        .classList.add('hidden');
-
-      document.getElementById('levelMessage').textContent = '';
-      document.getElementById('searchPublicId').value = '';
-
-      if (isUsers) {
-        document.getElementById('searchUsers').value = '';
-        loadUsers();
-      }
-
-      if (isAgencies) {
-        document.getElementById('agencyMessage').textContent = '';
-        document.getElementById('agencyOwnerInfo')
-          .classList.add('hidden');
-        loadAgencies();
-      }
-    }
-
-    function closePage() {
-      document.getElementById('pageContent')
-        .classList.add('hidden');
-    }
-        async function loadUsers() {
-      const button = document.getElementById('loadUsersButton');
-      const message = document.getElementById('usersMessage');
-      const list = document.getElementById('usersList');
-
-      button.disabled = true;
-      message.textContent = 'جاري تحميل المستخدمين...';
-      list.replaceChildren();
-
-      try {
-        const { data, error } = await supabaseClient.rpc(
-          'admin_list_users'
-        );
-
-        if (error) throw error;
-
-        allUsers = data || [];
-
-        filterUsers();
-
-        message.textContent = allUsers.length
-          ? 'تم تحميل المستخدمين بنجاح.'
-          : 'لا توجد حسابات مسجلة حتى الآن.';
-      } catch (error) {
-        message.textContent =
-          'تعذر تحميل المستخدمين: ' +
-          (error?.message || String(error));
-      } finally {
-        button.disabled = false;
-      }
-    }
-
-    function filterUsers() {
-      const search = document.getElementById('searchUsers')
-        .value.trim().toLowerCase();
-
-      const list = document.getElementById('usersList');
-      const count = document.getElementById('usersCount');
-
-      list.replaceChildren();
-
-      const filtered = allUsers.filter(user => {
-        const name = (
-          user.display_name ||
-          user.username ||
-          ''
-        ).toLowerCase();
-
-        const id = String(user.public_id || '');
-
-        return name.includes(search) || id.includes(search);
-      });
-
-      count.textContent =
-        'عدد المستخدمين: ' + filtered.length +
-        ' من إجمالي ' + allUsers.length;
-
-      if (!filtered.length) {
-        const empty = document.createElement('div');
-        empty.className = 'empty-message';
-        empty.textContent = search
-          ? 'لا توجد نتائج مطابقة للبحث.'
-          : 'لا توجد حسابات مسجلة.';
-        list.appendChild(empty);
-        return;
-      }
-
-      filtered.forEach(user => {
-        const card = document.createElement('div');
-        card.className = 'user-card';
-
-        const name = document.createElement('div');
-        const id = document.createElement('div');
-        const level = document.createElement('div');
-        const method = document.createElement('div');
-        const date = document.createElement('div');
-
-        name.textContent =
-          'الاسم: ' +
-          (user.display_name || user.username || 'غير محدد');
-
-        id.textContent =
-          'ID: ' + (user.public_id ?? 'غير محدد');
-
-        level.textContent =
-          'المستوى: Lv.' + (user.level || 1);
-
-        method.textContent =
-          'طريقة التسجيل: ' + (user.login_method || 'غير معروف');
-
-        method.className = 'user-method';
-
-        let createdDate = 'غير متاح';
-
-        if (user.created_at) {
-          const parsedDate = new Date(user.created_at);
-
-          if (!Number.isNaN(parsedDate.getTime())) {
-            createdDate = parsedDate.toLocaleString('ar-EG');
-          }
-        }
-
-        date.textContent = 'تاريخ التسجيل: ' + createdDate;
-
-        card.append(name, id, level, method, date);
-        list.appendChild(card);
-      });
-    }
-
-    async function searchLevelUser() {
-      const idInput = document.getElementById('searchPublicId');
-      const message = document.getElementById('levelMessage');
-      const button = document.getElementById('searchLevelButton');
-
-      const publicId = Number(idInput.value);
-
-      document.getElementById('levelUserInfo')
-        .classList.add('hidden');
-
-      selectedUserId = null;
-      selectedCurrentLevel = null;
-
-      if (!Number.isSafeInteger(publicId) || publicId < 1) {
-        message.textContent = 'اكتب ID صحيحًا أولًا.';
-        return;
-      }
-
-      button.disabled = true;
-      message.textContent = 'جاري البحث...';
-
-      try {
-        const { data, error } = await supabaseClient
-          .from('profiles')
-          .select('public_id, display_name, username, level')
-          .eq('public_id', publicId)
-          .maybeSingle();
-
-        if (error) throw error;
-
-        if (!data) {
-          message.textContent = 'لم يتم العثور على هذا المستخدم.';
-          return;
-        }
-
-        selectedUserId = Number(data.public_id);
-        selectedCurrentLevel = Number(data.level || 1);
-
-        document.getElementById('foundUserName').textContent =
-          data.display_name || data.username || 'غير محدد';
-
-        document.getElementById('foundUserId').textContent =
-          data.public_id;
-
-        document.getElementById('currentUserLevel').textContent =
-          'Lv.' + selectedCurrentLevel;
-
-        document.getElementById('newUserLevel').value =
-          selectedCurrentLevel;
-
-        document.getElementById('levelUserInfo')
-          .classList.remove('hidden');
-
-        message.textContent = 'تم العثور على المستخدم بنجاح.';
-      } catch (error) {
-        message.textContent =
-          'حدث خطأ أثناء البحث: ' +
-          (error?.message || String(error));
-      } finally {
-        button.disabled = false;
-      }
-                               }
-        async function createAgency() {
-      const nameInput = document.getElementById('agencyName');
-      const ownerInput = document.getElementById('agencyOwnerId');
-      const message = document.getElementById('agencyMessage');
-      const button = document.getElementById('createAgencyButton');
-
-      const name = nameInput.value.trim();
-      const ownerId = Number(ownerInput.value);
-
-      if (!name) {
-        message.textContent = 'اكتب اسم الوكالة أولًا.';
-        return;
-      }
-
-      if (!Number.isSafeInteger(ownerId) || ownerId < 1) {
-        message.textContent = 'اكتب ID صحيحًا لمالك الوكالة.';
-        return;
-      }
-
-      button.disabled = true;
-      message.textContent = 'جاري التحقق من المستخدم...';
-
-      try {
-        const { data: owner, error: ownerError } =
-          await supabaseClient
-            .from('profiles')
-            .select('public_id, display_name, username')
-            .eq('public_id', ownerId)
-            .maybeSingle();
-
-        if (ownerError) throw ownerError;
-
-        if (!owner) {
-          message.textContent = 'لم يتم العثور على المستخدم بهذا ID.';
-          return;
-        }
-
-        document.getElementById('agencyOwnerName').textContent =
-          owner.display_name || owner.username || 'غير محدد';
-
-        document.getElementById('agencyOwnerFoundId').textContent =
-          owner.public_id;
-
-        document.getElementById('agencyOwnerInfo')
-          .classList.remove('hidden');
-
-        message.textContent = 'تم العثور على المستخدم. جاري إنشاء الوكالة...';
-
-        const { error: insertError } = await supabaseClient
-          .from('agencies')
-          .insert({
-            name: name,
-            owner_public_id: owner.public_id,
-            is_active: true
-          });
-
-        if (insertError) throw insertError;
-
-        message.textContent = 'تم إنشاء الوكالة وتعيين مالكها بنجاح.';
-
-        nameInput.value = '';
-        ownerInput.value = '';
-
-        await loadAgencies();
-
-      } catch (error) {
-        message.textContent =
-          'تعذر إنشاء الوكالة: ' +
-          (error?.message || String(error));
-      } finally {
-        button.disabled = false;
-      }
-    }
-
-    async function loadAgencies() {
-      const button = document.getElementById('loadAgenciesButton');
-      const list = document.getElementById('agenciesList');
-      const count = document.getElementById('agenciesCount');
-      const message = document.getElementById('agencyMessage');
-
-      button.disabled = true;
-      list.replaceChildren();
-
-      const loading = document.createElement('div');
-      loading.className = 'empty-message';
-      loading.textContent = 'جاري تحميل الوكالات...';
-      list.appendChild(loading);
-
-      try {
-        const { data, error } = await supabaseClient
-          .from('agencies')
-          .select('*')
-          .order('created_at', { ascending: false });
-
-        if (error) throw error;
-
-        allAgencies = data || [];
-
-        count.textContent = 'عدد الوكالات: ' + allAgencies.length;
-
-        list.replaceChildren();
-
-        if (!allAgencies.length) {
-          const empty = document.createElement('div');
-          empty.className = 'empty-message';
-          empty.textContent = 'لا توجد وكالات مسجلة حتى الآن.';
-          list.appendChild(empty);
-          return;
-        }
-
-        allAgencies.forEach(agency => {
-          const card = document.createElement('div');
-          card.className = 'agency-card';
-
-          const name = document.createElement('div');
-          name.innerHTML = '<strong>اسم الوكالة:</strong> ';
-          name.appendChild(document.createTextNode(agency.name));
-
-          const owner = document.createElement('div');
-          owner.innerHTML = '<strong>Owner ID:</strong> ';
-          owner.appendChild(
-            document.createTextNode(
-              agency.owner_public_id ?? 'غير معين'
-            )
-          );
-
-          const status = document.createElement('div');
-          status.className = 'agency-status';
-          status.textContent = agency.is_active
-            ? 'الحالة: مفتوحة'
-            : 'الحالة: مغلقة';
-
-          const toggleButton = document.createElement('button');
-          toggleButton.className = 'secondary';
-          toggleButton.textContent = agency.is_active
-            ? 'إغلاق الوكالة'
-            : 'إعادة فتح الوكالة';
-
-          toggleButton.onclick = () =>
-            toggleAgencyStatus(agency.id, !agency.is_active);
-
-          const deleteButton = document.createElement('button');
-          deleteButton.className = 'danger';
-          deleteButton.textContent = 'حذف الوكالة';
-
-          deleteButton.onclick = () =>
-            deleteAgency(agency.id, agency.name);
-
-          card.append(
-            name,
-            owner,
-            status,
-            toggleButton,
-            deleteButton
-          );
-
-          list.appendChild(card);
-        });
-
-      } catch (error) {
-        list.replaceChildren();
-
-        const errorBox = document.createElement('div');
-        errorBox.className = 'empty-message';
-        errorBox.textContent =
-          'تعذر تحميل الوكالات: ' +
-          (error?.message || String(error));
-
-        list.appendChild(errorBox);
-
-      } finally {
-        button.disabled = false;
-      }
-    }
-
-    async function toggleAgencyStatus(agencyId, newStatus) {
-      const action = newStatus ? 'إعادة فتح' : 'إغلاق';
-
-      if (!confirm('هل تريد ' + action + ' هذه الوكالة؟')) {
-        return;
-      }
-
-      try {
-        const { error } = await supabaseClient
-          .from('agencies')
-          .update({ is_active: newStatus })
-          .eq('id', agencyId);
-
-        if (error) throw error;
-
-        document.getElementById('agencyMessage').textContent =
-          newStatus
-            ? 'تم إعادة فتح الوكالة.'
-            : 'تم إغلاق الوكالة.';
-
-        await loadAgencies();
-
-      } catch (error) {
-        document.getElementById('agencyMessage').textContent =
-          'تعذر تغيير حالة الوكالة: ' +
-          (error?.message || String(error));
-      }
-    }
-
-    async function deleteAgency(agencyId, agencyName) {
-      if (!confirm('هل أنت متأكد من حذف وكالة "' + agencyName + '"؟')) {
-        return;
-      }
-
-      try {
-        const { error } = await supabaseClient
-          .from('agencies')
-          .delete()
-          .eq('id', agencyId);
-
-        if (error) throw error;
-
-        document.getElementById('agencyMessage').textContent =
-          'تم حذف الوكالة بنجاح.';
-
-        await loadAgencies();
-
-      } catch (error) {
-        document.getElementById('agencyMessage').textContent =
-          'تعذر حذف الوكالة: ' +
-          (error?.message || String(error));
-      }
-    }
-        async function saveUserLevel() {
-      const message = document.getElementById('levelMessage');
-      const button = document.getElementById('saveLevelButton');
-
-      const newLevel = Number(
-        document.getElementById('newUserLevel').value
-      );
-
-      if (!selectedUserId) {
-        message.textContent = 'ابحث عن مستخدم أولًا.';
-        return;
-      }
-
-      if (!Number.isSafeInteger(newLevel) || newLevel < 1) {
-        message.textContent = 'اكتب مستوى صحيحًا يبدأ من 1.';
-        return;
-      }
-
-      if (newLevel === selectedCurrentLevel) {
-        message.textContent = 'هذا هو المستوى الحالي بالفعل.';
-        return;
-      }
-
-      button.disabled = true;
-      message.textContent = 'جاري حفظ المستوى...';
-
-      try {
-        const { data, error } = await supabaseClient.rpc(
-          'admin_set_user_level',
-          {
-            p_public_id: selectedUserId,
-            p_level: newLevel
-          }
-        );
-
-        if (error) throw error;
-
-        selectedCurrentLevel = newLevel;
-
-        document.getElementById('currentUserLevel').textContent =
-          'Lv.' + newLevel;
-
-        message.textContent =
-          data || 'تم تحديث مستوى المستخدم بنجاح.';
-
-      } catch (error) {
-        message.textContent =
-          'فشل حفظ المستوى: ' +
-          (error?.message || String(error));
-
-      } finally {
-        button.disabled = false;
-      }
-    }
-
-    supabaseClient.auth.onAuthStateChange((_event, session) => {
-      setTimeout(() => {
-        verifySession(session);
-      }, 0);
+<script>
+  const SUPABASE_URL = 'https://oywbtdrlvhqdlaufiwnk.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_8b154KtvJvVa524NbpAQqg_1ZX6lb6E';
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  let currentUser = null;
+  let loadedUsers = [];
+  let currentBanUser = null;
+  let currentSpecialUser = null;
+
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(screen => {
+      screen.classList.remove('active');
     });
 
-    async function startApp() {
-      showScreen('loadingScreen');
+    const screen = document.getElementById(screenId);
 
-      try {
-        const { data, error } =
-          await supabaseClient.auth.getSession();
+    if (screen) {
+      screen.classList.add('active');
+    }
+  }
 
-        if (error) {
-          showLogin(
-            'تعذر قراءة جلسة الدخول: ' + error.message
-          );
-          return;
-        }
+  function showLogin(message = '') {
+    showScreen('loginScreen');
 
-        await verifySession(data.session);
+    const messageBox = document.getElementById('loginMessage');
 
-      } catch (error) {
-        showLogin(
-          'حدث خطأ أثناء بدء التطبيق: ' +
-          (error?.message || String(error))
-        );
+    if (messageBox) {
+      messageBox.textContent = message;
+    }
+  }
+
+  function showDenied() {
+    showScreen('deniedScreen');
+  }
+
+  async function loginWithGoogle() {
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin
       }
+    });
+
+    if (error) {
+      showLogin('تعذر تسجيل الدخول: ' + error.message);
+    }
+  }
+
+  async function logout() {
+    await supabaseClient.auth.signOut();
+    currentUser = null;
+    showLogin();
+  }
+
+  async function verifySession() {
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error || !data.session) {
+      showLogin();
+      return false;
+    }
+
+    currentUser = data.session.user;
+
+    const { data: admin, error: adminError } =
+      await supabaseClient
+        .from('merostar_admins')
+        .select('role')
+        .eq('user_id', currentUser.id)
+        .maybeSingle();
+
+    if (adminError || !admin || admin.role !== 'owner') {
+      showDenied();
+      return false;
+    }
+
+    const emailBox = document.getElementById('adminEmail');
+
+    if (emailBox) {
+      emailBox.textContent = currentUser.email || '';
+    }
+
+    showScreen('adminPanel');
+    return true;
+  }
+
+  function showPage(title, card = null) {
+    const pageContent = document.getElementById('pageContent');
+
+    if (!pageContent) return;
+
+    pageContent.classList.remove('hidden');
+
+    document.getElementById('pageTitle').textContent = title;
+
+    const descriptions = {
+      'إدارة المستخدمين': 'عرض المستخدمين والبحث عن حساباتهم.',
+      'إدارة المشرفين': 'إدارة صلاحيات المشرفين.',
+      'إدارة الغرف': 'إدارة الغرف الصوتية.',
+      'المستويات': 'البحث عن المستخدم وتعديل مستواه.',
+      'الأرصدة': 'إدارة أرصدة المستخدمين.',
+      'سجل العمليات': 'متابعة العمليات الإدارية.',
+      'الوكالات': 'إنشاء الوكالات وإدارة حالتها.',
+      'إدارة الحظر': 'البحث عن المستخدمين وإدارة الحظر.',
+      'الإعلانات والرسائل': 'إرسال الإعلانات ومراجعة سجلها.',
+      'إدارة الإطارات': 'قسم الإطارات، وسيتم تفعيله لاحقًا.',
+      'المعرف المميز': 'إضافة وإدارة المعرفات المميزة.'
+    };
+
+    document.getElementById('pageDescription').textContent =
+      descriptions[title] || '';
+
+    document.querySelectorAll('.menu-card').forEach(item => {
+      item.classList.remove('selected');
+    });
+
+    if (card) {
+      card.classList.add('selected');
+    }
+
+    const sections = [
+      'levelsTools',
+      'usersTools',
+      'agenciesTools',
+      'bansTools',
+      'announcementsTools',
+      'framesTools',
+      'specialIdTools'
+    ];
+
+    sections.forEach(id => {
+      const element = document.getElementById(id);
+
+      if (element) {
+        element.classList.add('hidden');
+      }
+    });
+
+    const sectionMap = {
+      'المستويات': 'levelsTools',
+      'إدارة المستخدمين': 'usersTools',
+      'الوكالات': 'agenciesTools',
+      'إدارة الحظر': 'bansTools',
+      'الإعلانات والرسائل': 'announcementsTools',
+      'إدارة الإطارات': 'framesTools',
+      'المعرف المميز': 'specialIdTools'
+    };
+
+    const sectionId = sectionMap[title];
+
+    if (sectionId) {
+      document.getElementById(sectionId).classList.remove('hidden');
+    }
+
+    if (title === 'إدارة المستخدمين') {
+      loadUsers();
+    }
+
+    if (title === 'الوكالات') {
+      loadAgencies();
+    }
+
+    if (title === 'إدارة الحظر') {
+      loadBans();
+    }
+
+    if (title === 'الإعلانات والرسائل') {
+      loadAnnouncements();
+    }
+
+    if (title === 'المعرف المميز') {
+      loadSpecialIds();
+    }
+  }
+
+  function closePage() {
+    document.getElementById('pageContent').classList.add('hidden');
+
+    document.querySelectorAll('.menu-card').forEach(item => {
+      item.classList.remove('selected');
+    });
+  }
+    async function loadUsers() {
+    const button = document.getElementById('loadUsersButton');
+    const message = document.getElementById('usersMessage');
+    const list = document.getElementById('usersList');
+
+    if (button) button.disabled = true;
+    if (message) message.textContent = 'جاري تحميل المستخدمين...';
+
+    try {
+      const { data, error } = await supabaseClient.rpc(
+        'admin_list_users'
+      );
+
+      if (error) throw error;
+
+      loadedUsers = data || [];
+
+      renderUsers(loadedUsers);
+
+      if (message) {
+        message.textContent =
+          `تم تحميل ${loadedUsers.length} مستخدم.`;
+      }
+    } catch (error) {
+      if (message) {
+        message.textContent =
+          'حدث خطأ أثناء تحميل المستخدمين: ' + error.message;
+      }
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }
+
+  function renderUsers(users) {
+    const list = document.getElementById('usersList');
+
+    if (!list) return;
+
+    if (!users || users.length === 0) {
+      list.innerHTML = '<p>لا يوجد مستخدمون.</p>';
+      return;
+    }
+
+    list.innerHTML = users.map(user => `
+      <div class="user-card">
+        <strong>${escapeHTML(user.display_name || user.username || 'بدون اسم')}</strong>
+        <div>ID: ${escapeHTML(user.public_id)}</div>
+        <div>المستوى: ${escapeHTML(user.level ?? 1)}</div>
+      </div>
+    `).join('');
+  }
+
+  function filterUsers() {
+    const input = document.getElementById('usersSearch');
+
+    if (!input) return;
+
+    const value = input.value.trim().toLowerCase();
+
+    const filtered = loadedUsers.filter(user => {
+      const name = String(
+        user.display_name || user.username || ''
+      ).toLowerCase();
+
+      const id = String(user.public_id || '');
+
+      return name.includes(value) || id.includes(value);
+    });
+
+    renderUsers(filtered);
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    })[char]);
+  }
+    async function searchLevelUser() {
+    const input = document.getElementById('levelPublicId');
+    const message = document.getElementById('levelMessage');
+    const info = document.getElementById('levelUserInfo');
+
+    const publicId = Number(input.value.trim());
+
+    if (!Number.isSafeInteger(publicId) || publicId < 1) {
+      message.textContent = 'اكتب ID صحيحًا أولًا.';
+      info.classList.add('hidden');
+      return;
+    }
+
+    message.textContent = 'جاري البحث...';
+    info.classList.add('hidden');
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('public_id, display_name, username, level')
+        .eq('public_id', publicId)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (!data) {
+        message.textContent = 'لم يتم العثور على المستخدم.';
+        return;
+      }
+
+      document.getElementById('levelUserName').textContent =
+        data.display_name || data.username || 'بدون اسم';
+
+      document.getElementById('levelUserId').textContent =
+        data.public_id;
+
+      document.getElementById('currentLevel').textContent =
+        data.level ?? 1;
+
+      info.classList.remove('hidden');
+      message.textContent = 'تم العثور على المستخدم.';
+    } catch (error) {
+      message.textContent = 'حدث خطأ: ' + error.message;
+    }
+  }
+
+  async function saveUserLevel() {
+    const publicId = Number(
+      document.getElementById('levelPublicId').value.trim()
+    );
+
+    const newLevel = Number(
+      document.getElementById('newLevel').value.trim()
+    );
+
+    const message = document.getElementById('levelMessage');
+    const button = document.getElementById('saveLevelButton');
+
+    if (!Number.isSafeInteger(publicId) || publicId < 1) {
+      message.textContent = 'اكتب ID صحيحًا.';
+      return;
+    }
+
+    if (!Number.isSafeInteger(newLevel) || newLevel < 1) {
+      message.textContent = 'اكتب مستوى صحيحًا.';
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = 'جاري حفظ المستوى...';
+
+    try {
+      const { error } = await supabaseClient.rpc(
+        'admin_set_user_level',
+        {
+          p_public_id: publicId,
+          p_level: newLevel
+        }
+      );
+
+      if (error) throw error;
+
+      document.getElementById('currentLevel').textContent =
+        newLevel;
+
+      message.textContent = 'تم تحديث مستوى المستخدم بنجاح.';
+    } catch (error) {
+      message.textContent =
+        'تعذر تحديث المستوى: ' + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function loadAgencies() {
+    const list = document.getElementById('agenciesList');
+
+    if (!list) return;
+
+    list.innerHTML = '<p>جاري تحميل الوكالات...</p>';
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('agencies')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        list.innerHTML = '<p>لا توجد وكالات حتى الآن.</p>';
+        return;
+      }
+
+      list.innerHTML = data.map(agency => `
+        <div class="user-card">
+          <strong>${escapeHTML(agency.name)}</strong>
+          <div>رقم المالك: ${escapeHTML(agency.owner_public_id || 'غير محدد')}</div>
+          <div>الحالة: ${agency.is_active ? 'مفتوحة' : 'مغلقة'}</div>
+          <div class="action-row">
+            <button onclick="toggleAgency('${agency.id}', ${agency.is_active})">
+              ${agency.is_active ? 'إغلاق الوكالة' : 'إعادة فتح الوكالة'}
+            </button>
+            <button class="danger" onclick="deleteAgency('${agency.id}')">
+              حذف الوكالة
+            </button>
+          </div>
+        </div>
+      `).join('');
+    } catch (error) {
+      list.innerHTML =
+        '<p>حدث خطأ أثناء تحميل الوكالات: ' +
+        escapeHTML(error.message) + '</p>';
+    }
+      }
+  async function searchAgencyOwner() {
+    const publicId = Number(
+      document.getElementById('agencyOwnerId').value.trim()
+    );
+
+    const message = document.getElementById('agencyMessage');
+    const info = document.getElementById('agencyOwnerInfo');
+
+    if (!Number.isSafeInteger(publicId) || publicId < 1) {
+      message.textContent = 'اكتب ID صحيحًا للمالك.';
+      info.classList.add('hidden');
+      return;
+    }
+
+    message.textContent = 'جاري البحث...';
+    info.classList.add('hidden');
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('public_id, display_name, username')
+        .eq('public_id', publicId)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (!data) {
+        message.textContent = 'لم يتم العثور على المستخدم.';
+        return;
+      }
+
+      document.getElementById('agencyOwnerName').textContent =
+        data.display_name || data.username || 'بدون اسم';
+
+      document.getElementById('agencyOwnerFoundId').textContent =
+        data.public_id;
+
+      info.classList.remove('hidden');
+      message.textContent = 'تم العثور على المالك.';
+    } catch (error) {
+      message.textContent = 'حدث خطأ: ' + error.message;
+    }
+  }
+
+  async function createAgency() {
+    const name = document.getElementById('agencyName').value.trim();
+
+    const ownerIdValue =
+      document.getElementById('agencyOwnerId').value.trim();
+
+    const ownerId = ownerIdValue ? Number(ownerIdValue) : null;
+
+    const message = document.getElementById('agencyMessage');
+    const button = document.getElementById('createAgencyButton');
+
+    if (!name) {
+      message.textContent = 'اكتب اسم الوكالة.';
+      return;
+    }
+
+    if (
+      ownerIdValue &&
+      (!Number.isSafeInteger(ownerId) || ownerId < 1)
+    ) {
+      message.textContent = 'رقم المالك غير صحيح.';
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = 'جاري إنشاء الوكالة...';
+
+    try {
+      const { error } = await supabaseClient
+        .from('agencies')
+        .insert({
+          name,
+          owner_public_id: ownerId,
+          is_active: true
+        });
+
+      if (error) throw error;
+
+      document.getElementById('agencyName').value = '';
+      document.getElementById('agencyOwnerId').value = '';
+
+      document.getElementById('agencyOwnerInfo')
+        .classList.add('hidden');
+
+      message.textContent = 'تم إنشاء الوكالة بنجاح.';
+      await loadAgencies();
+    } catch (error) {
+      message.textContent =
+        'تعذر إنشاء الوكالة: ' + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function toggleAgency(id, currentStatus) {
+    const action = currentStatus ? 'إغلاق' : 'إعادة فتح';
+
+    if (!confirm(`هل تريد ${action} هذه الوكالة؟`)) return;
+
+    try {
+      const { error } = await supabaseClient
+        .from('agencies')
+        .update({ is_active: !currentStatus })
+        .eq('id', id);
+
+      if (error) throw error;
+
+      await loadAgencies();
+    } catch (error) {
+      alert('حدث خطأ: ' + error.message);
+    }
+  }
+
+  async function deleteAgency(id) {
+    if (!confirm('هل أنت متأكد من حذف هذه الوكالة نهائيًا؟')) {
+      return;
+    }
+
+    try {
+      const { error } = await supabaseClient
+        .from('agencies')
+        .delete()
+        .eq('id', id);
+
+      if (error) throw error;
+
+      await loadAgencies();
+    } catch (error) {
+      alert('تعذر حذف الوكالة: ' + error.message);
+    }
+            }  
+    async function searchBanUser() {
+    const publicId = Number(
+      document.getElementById('banPublicId').value.trim()
+    );
+
+    const message = document.getElementById('banMessage');
+    const info = document.getElementById('banUserInfo');
+
+    if (!Number.isSafeInteger(publicId) || publicId < 1) {
+      message.textContent = 'اكتب ID صحيحًا.';
+      info.classList.add('hidden');
+      return;
+    }
+
+    message.textContent = 'جاري البحث...';
+    info.classList.add('hidden');
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('public_id, display_name, username, level')
+        .eq('public_id', publicId)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (!data) {
+        message.textContent = 'لم يتم العثور على المستخدم.';
+        return;
+      }
+
+      currentBanUser = data;
+
+      document.getElementById('banUserName').textContent =
+        data.display_name || data.username || 'بدون اسم';
+
+      document.getElementById('banUserFoundId').textContent =
+        data.public_id;
+
+      info.classList.remove('hidden');
+      message.textContent = 'تم العثور على المستخدم.';
+    } catch (error) {
+      message.textContent = 'حدث خطأ: ' + error.message;
+    }
+  }
+
+  async function confirmBan() {
+    if (!currentBanUser) {
+      document.getElementById('banMessage').textContent =
+        'ابحث عن المستخدم أولًا.';
+      return;
+    }
+
+    const type = document.getElementById('banType').value;
+    const duration = Number(
+      document.getElementById('banDuration').value
+    );
+    const reason =
+      document.getElementById('banReason').value.trim();
+
+    const message = document.getElementById('banMessage');
+    const button = document.getElementById('confirmBanButton');
+
+    if (!reason) {
+      message.textContent = 'اكتب سبب الحظر.';
+      return;
+    }
+
+    if (type === 'temporary' &&
+        (!Number.isFinite(duration) || duration <= 0)) {
+      message.textContent = 'حدد مدة حظر صحيحة.';
+      return;
+    }
+
+    const expiresAt = type === 'temporary'
+      ? new Date(Date.now() + duration * 60 * 60 * 1000).toISOString()
+      : null;
+
+    if (!confirm('هل تريد تأكيد حظر هذا المستخدم؟')) return;
+
+    button.disabled = true;
+    message.textContent = 'جاري تنفيذ الحظر...';
+
+    try {
+      const { error } = await supabaseClient
+        .from('user_bans')
+        .insert({
+          public_id: currentBanUser.public_id,
+          reason,
+          is_permanent: type === 'permanent',
+          expires_at: expiresAt,
+          active: true,
+          created_by: currentUser.id
+        });
+
+      if (error) throw error;
+
+      message.textContent = 'تم تسجيل الحظر بنجاح.';
+      currentBanUser = null;
+
+      document.getElementById('banUserInfo')
+        .classList.add('hidden');
+
+      document.getElementById('banPublicId').value = '';
+      document.getElementById('banReason').value = '';
+
+      await loadBans();
+    } catch (error) {
+      message.textContent =
+        'تعذر تنفيذ الحظر: ' + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function loadBans() {
+    const list = document.getElementById('bansList');
+
+    if (!list) return;
+
+    list.innerHTML = '<p>جاري تحميل قائمة الحظر...</p>';
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('user_bans')
+        .select('*')
+        .eq('active', true)
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      const activeBans = (data || []).filter(ban =>
+        ban.is_permanent ||
+        !ban.expires_at ||
+        new Date(ban.expires_at) > new Date()
+      );
+
+      if (activeBans.length === 0) {
+        list.innerHTML = '<p>لا يوجد مستخدمون محظورون حاليًا.</p>';
+        return;
+      }
+
+      list.innerHTML = activeBans.map(ban => `
+        <div class="user-card">
+          <strong>ID: ${escapeHTML(ban.public_id)}</strong>
+          <div>النوع: ${ban.is_permanent ? 'دائم' : 'مؤقت'}</div>
+          <div>السبب: ${escapeHTML(ban.reason || 'غير محدد')}</div>
+          <div>الانتهاء: ${
+            ban.expires_at
+              ? escapeHTML(new Date(ban.expires_at).toLocaleString('ar-EG'))
+              : 'بدون انتهاء'
+          }</div>
+          <div class="action-row">
+            <button class="danger"
+              onclick="unbanUser('${ban.id}')">
+              إلغاء الحظر
+            </button>
+          </div>
+        </div>
+      `).join('');
+    } catch (error) {
+      list.innerHTML =
+        '<p>حدث خطأ: ' + escapeHTML(error.message) + '</p>';
+    }
+  }
+
+  async function unbanUser(id) {
+    if (!confirm('هل تريد إلغاء الحظر عن هذا المستخدم؟')) return;
+
+    try {
+      const { error } = await supabaseClient
+        .from('user_bans')
+        .update({ active: false })
+        .eq('id', id);
+
+      if (error) throw error;
+
+      await loadBans();
+    } catch (error) {
+      alert('تعذر إلغاء الحظر: ' + error.message);
+    }
+  }
+    async function sendAnnouncement() {
+    const title = document
+      .getElementById('announcementTitle').value.trim();
+
+    const body = document
+      .getElementById('announcementBody').value.trim();
+
+    const message = document.getElementById('announcementMessage');
+    const button = document.getElementById('sendAnnouncementButton');
+
+    if (!title || !body) {
+      message.textContent = 'اكتب عنوان الإعلان ومحتواه.';
+      return;
+    }
+
+    if (!confirm('هل أنت متأكد من إرسال الإعلان لجميع المستخدمين؟')) {
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = 'جاري إرسال الإعلان...';
+
+    try {
+      const { error } = await supabaseClient
+        .from('app_announcements')
+        .insert({
+          title,
+          body,
+          created_by: currentUser.id
+        });
+
+      if (error) throw error;
+
+      document.getElementById('announcementTitle').value = '';
+      document.getElementById('announcementBody').value = '';
+
+      message.textContent = 'تم حفظ الإعلان بنجاح.';
+      await loadAnnouncements();
+    } catch (error) {
+      message.textContent =
+        'تعذر إرسال الإعلان: ' + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function loadAnnouncements() {
+    const list = document.getElementById('announcementsList');
+
+    if (!list) return;
+
+    list.innerHTML = '<p>جاري تحميل سجل الإعلانات...</p>';
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('app_announcements')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        list.innerHTML = '<p>لا توجد إعلانات سابقة.</p>';
+        return;
+      }
+
+      list.innerHTML = data.map(item => `
+        <div class="user-card">
+          <strong>${escapeHTML(item.title)}</strong>
+          <p>${escapeHTML(item.body)}</p>
+          <div>تاريخ الإرسال:
+            ${escapeHTML(new Date(item.created_at).toLocaleString('ar-EG'))}
+          </div>
+        </div>
+      `).join('');
+    } catch (error) {
+      list.innerHTML =
+        '<p>حدث خطأ: ' + escapeHTML(error.message) + '</p>';
+    }
+  }
+    async function searchSpecialUser() {
+    const publicId = Number(
+      document.getElementById('specialPublicId').value.trim()
+    );
+
+    const message = document.getElementById('specialMessage');
+    const info = document.getElementById('specialUserInfo');
+
+    if (!Number.isSafeInteger(publicId) || publicId < 1) {
+      message.textContent = 'اكتب ID صحيحًا.';
+      info.classList.add('hidden');
+      return;
+    }
+
+    message.textContent = 'جاري البحث...';
+    info.classList.add('hidden');
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('public_id, display_name, username, level')
+        .eq('public_id', publicId)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (!data) {
+        message.textContent = 'لم يتم العثور على المستخدم.';
+        return;
+      }
+
+      currentSpecialUser = data;
+
+      document.getElementById('specialUserName').textContent =
+        data.display_name || data.username || 'بدون اسم';
+
+      document.getElementById('specialUserFoundId').textContent =
+        data.public_id;
+
+      info.classList.remove('hidden');
+      message.textContent = 'تم العثور على المستخدم.';
+    } catch (error) {
+      message.textContent = 'حدث خطأ: ' + error.message;
+    }
+  }
+
+  async function saveSpecialId() {
+    if (!currentSpecialUser) {
+      document.getElementById('specialMessage').textContent =
+        'ابحث عن المستخدم أولًا.';
+      return;
+    }
+
+    const specialId = document
+      .getElementById('specialValue').value.trim();
+
+    const type = document.getElementById('specialType').value;
+
+    const duration = Number(
+      document.getElementById('specialDuration').value
+    );
+
+    const message = document.getElementById('specialMessage');
+    const button = document.getElementById('saveSpecialButton');
+
+    if (!specialId) {
+      message.textContent = 'اكتب المعرف المميز.';
+      return;
+    }
+
+    if (
+      type === 'temporary' &&
+      (!Number.isFinite(duration) || duration <= 0)
+    ) {
+      message.textContent = 'حدد مدة صحيحة.';
+      return;
+    }
+
+    const expiresAt = type === 'temporary'
+      ? new Date(Date.now() + duration * 60 * 60 * 1000).toISOString()
+      : null;
+
+    if (!confirm('هل تريد حفظ المعرف المميز لهذا المستخدم؟')) {
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = 'جاري حفظ المعرف...';
+
+    try {
+      const { error: oldError } = await supabaseClient
+        .from('special_user_ids')
+        .update({ active: false })
+        .eq('public_id', currentSpecialUser.public_id)
+        .eq('active', true);
+
+      if (oldError) throw oldError;
+
+      const { error } = await supabaseClient
+        .from('special_user_ids')
+        .insert({
+          public_id: currentSpecialUser.public_id,
+          special_id: specialId,
+          expires_at: expiresAt,
+          active: true,
+          created_by: currentUser.id
+        });
+
+      if (error) throw error;
+
+      message.textContent = 'تم حفظ المعرف المميز بنجاح.';
+
+      document.getElementById('specialValue').value = '';
+
+      await loadSpecialIds();
+    } catch (error) {
+      message.textContent =
+        'تعذر حفظ المعرف: ' + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function loadSpecialIds() {
+    const list = document.getElementById('specialIdsList');
+
+    if (!list) return;
+
+    list.innerHTML = '<p>جاري تحميل المعرفات...</p>';
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('special_user_ids')
+        .select('*')
+        .eq('active', true)
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      const activeItems = (data || []).filter(item =>
+        !item.expires_at ||
+        new Date(item.expires_at) > new Date()
+      );
+
+      if (activeItems.length === 0) {
+        list.innerHTML = '<p>لا توجد معرفات مميزة حاليًا.</p>';
+        return;
+      }
+
+      list.innerHTML = activeItems.map(item => `
+        <div class="user-card">
+          <strong>المعرف: ${escapeHTML(item.special_id)}</strong>
+          <div>ID المستخدم: ${escapeHTML(item.public_id)}</div>
+          <div>الانتهاء: ${
+            item.expires_at
+              ? escapeHTML(new Date(item.expires_at).toLocaleString('ar-EG'))
+              : 'دائم'
+          }</div>
+          <div class="action-row">
+            <button class="danger"
+              onclick="removeSpecialId('${item.id}')">
+              إزالة المعرف
+            </button>
+          </div>
+        </div>
+      `).join('');
+    } catch (error) {
+      list.innerHTML =
+        '<p>حدث خطأ: ' + escapeHTML(error.message) + '</p>';
+    }
+  }
+
+  async function removeSpecialId(id) {
+    if (!confirm('هل تريد إزالة هذا المعرف المميز؟')) return;
+
+    try {
+      const { error } = await supabaseClient
+        .from('special_user_ids')
+        .update({ active: false })
+        .eq('id', id);
+
+      if (error) throw error;
+
+      await loadSpecialIds();
+    } catch (error) {
+      alert('تعذر إزالة المعرف: ' + error.message);
+    }
+  }
+    function updateDurationBoxes() {
+    const banType = document.getElementById('banType');
+    const banDurationBox = document.getElementById('banDurationBox');
+
+    const specialType = document.getElementById('specialType');
+    const specialDurationBox =
+      document.getElementById('specialDurationBox');
+
+    if (banType && banDurationBox) {
+      banDurationBox.classList.toggle(
+        'hidden',
+        banType.value !== 'temporary'
+      );
+    }
+
+    if (specialType && specialDurationBox) {
+      specialDurationBox.classList.toggle(
+        'hidden',
+        specialType.value !== 'temporary'
+      );
+    }
+  }
+
+  async function startApp() {
+    await verifySession();
+    updateDurationBoxes();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const banType = document.getElementById('banType');
+    const specialType = document.getElementById('specialType');
+
+    if (banType) {
+      banType.addEventListener('change', updateDurationBoxes);
+    }
+
+    if (specialType) {
+      specialType.addEventListener('change', updateDurationBoxes);
     }
 
     startApp();
-  </script>
+  });
+
+  supabaseClient.auth.onAuthStateChange(
+    (event, session) => {
+      if (event === 'SIGNED_OUT') {
+        currentUser = null;
+        showLogin();
+      }
+
+      if (event === 'SIGNED_IN' && session) {
+        currentUser = session.user;
+        verifySession();
+      }
+    }
+  );
+
+</script>
 </body>
 </html>

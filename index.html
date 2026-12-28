@@ -81,6 +81,17 @@
       cursor: wait;
     }
 
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      border: 1px solid #52617a;
+      border-radius: 10px;
+      background: #101522;
+      color: white;
+      font-size: 16px;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -101,9 +112,26 @@
     .hidden {
       display: none !important;
     }
+
+    .status {
+      margin-top: 14px;
+      line-height: 1.8;
+      color: #e6b94f;
+      overflow-wrap: anywhere;
+    }
+
+    .user-info {
+      background: #101522;
+      border: 1px solid #344158;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+      line-height: 2;
+    }
   </style>
 </head>
 <body>
+
   <section id="loginScreen" class="screen center active">
     <div class="card panel" style="max-width:420px;text-align:center">
       <div class="symbol">⭐</div>
@@ -136,9 +164,9 @@
       </button>
     </div>
   </section>
-
   <section id="adminPanel" class="screen">
     <div class="panel">
+
       <div class="card">
         <h1>⭐ MeroStar Admin</h1>
         <p class="muted">لوحة تحكم المدير الرئيسي</p>
@@ -184,20 +212,64 @@
 
       <div id="pageContent" class="card hidden">
         <h2 id="pageTitle"></h2>
-        <p class="muted">
-          هذا القسم قيد التجهيز. لا توجد عمليات تعديل مفعلة حاليًا.
+
+        <p id="pageDescription" class="muted">
+          هذا القسم قيد التجهيز.
         </p>
-        <button class="secondary" onclick="closePage()">رجوع</button>
+
+        <div id="levelsTools" class="hidden">
+
+          <label for="searchPublicId">رقم ID المستخدم</label>
+          <input
+            id="searchPublicId"
+            type="number"
+            placeholder="اكتب ID المستخدم"
+          >
+
+          <button id="searchLevelButton" onclick="searchLevelUser()">
+            بحث عن المستخدم
+          </button>
+
+          <div id="levelUserInfo" class="user-info hidden">
+            <div>اسم المستخدم: <strong id="foundUserName"></strong></div>
+            <div>رقم ID: <strong id="foundUserId"></strong></div>
+            <div>المستوى الحالي: <strong id="currentUserLevel"></strong></div>
+
+            <label for="newUserLevel">المستوى الجديد</label>
+            <input
+              id="newUserLevel"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="اكتب المستوى الجديد"
+            >
+
+            <button id="saveLevelButton" onclick="saveUserLevel()">
+              حفظ المستوى الجديد
+            </button>
+          </div>
+
+          <p id="levelMessage" class="status"></p>
+        </div>
+
+        <button class="secondary" onclick="closePage()">
+          رجوع
+        </button>
       </div>
     </div>
   </section>
+
   <script>
-    const SUPABASE_URL = 'https://oywbtdrlvhqdlaufiwnk.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_8b154KtvJvVa524NbpAQqg_1ZX6lb6E';
+    const SUPABASE_URL =
+      'https://oywbtdrlvhqdlaufiwnk.supabase.co';
+
+    const SUPABASE_KEY =
+      'sb_publishable_8b154KtvJvVa524NbpAQqg_1ZX6lb6E';
 
     const loginMessage = document.getElementById('loginMessage');
 
-    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+    if (!window.supabase ||
+        typeof window.supabase.createClient !== 'function') {
       loginMessage.textContent =
         'تعذر تحميل مكتبة الاتصال. حدّث الصفحة وحاول مرة أخرى.';
       throw new Error('Supabase JS library failed to load.');
@@ -216,6 +288,8 @@
     ];
 
     let authCheckId = 0;
+    let selectedUserId = null;
+    let selectedCurrentLevel = null;
 
     function showScreen(screenId) {
       screens.forEach(id => {
@@ -239,12 +313,14 @@
       loginMessage.textContent = 'جاري تحويلك إلى Google...';
 
       try {
-        const { error } = await supabaseClient.auth.signInWithOAuth({
-          provider: 'google',
-          options: {
-            redirectTo: window.location.origin + window.location.pathname
-          }
-        });
+        const { error } =
+          await supabaseClient.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+              redirectTo:
+                window.location.origin + window.location.pathname
+            }
+          });
 
         if (error) {
           loginMessage.textContent =
@@ -266,7 +342,8 @@
         showLogin('تم تسجيل الخروج.');
       } catch (error) {
         showLogin(
-          'تعذر تسجيل الخروج: ' + (error?.message || String(error))
+          'تعذر تسجيل الخروج: ' +
+          (error?.message || String(error))
         );
       }
     }
@@ -291,12 +368,16 @@
         if (checkId !== authCheckId) return;
 
         if (error) {
-          showDenied('تعذر التحقق من الصلاحيات: ' + error.message);
+          showDenied(
+            'تعذر التحقق من الصلاحيات: ' + error.message
+          );
           return;
         }
 
         if (!data || data.role !== 'owner') {
-          showDenied('هذا الحساب ليس لديه صلاحية المدير الرئيسي.');
+          showDenied(
+            'هذا الحساب ليس لديه صلاحية المدير الرئيسي.'
+          );
           return;
         }
 
@@ -308,18 +389,152 @@
         if (checkId !== authCheckId) return;
 
         showDenied(
-          'حدث خطأ أثناء التحقق: ' + (error?.message || String(error))
+          'حدث خطأ أثناء التحقق: ' +
+          (error?.message || String(error))
         );
       }
     }
-
+  </script>
     function showPage(title) {
       document.getElementById('pageTitle').textContent = title;
-      document.getElementById('pageContent').classList.remove('hidden');
+
+      const isLevels = title === 'المستويات';
+
+      document.getElementById('levelsTools')
+        .classList.toggle('hidden', !isLevels);
+
+      document.getElementById('pageDescription')
+        .classList.toggle('hidden', isLevels);
+
+      document.getElementById('pageContent')
+        .classList.remove('hidden');
+
+      document.getElementById('levelUserInfo')
+        .classList.add('hidden');
+
+      document.getElementById('levelMessage').textContent = '';
+      document.getElementById('searchPublicId').value = '';
     }
 
     function closePage() {
-      document.getElementById('pageContent').classList.add('hidden');
+      document.getElementById('pageContent')
+        .classList.add('hidden');
+    }
+
+    async function searchLevelUser() {
+      const idInput = document.getElementById('searchPublicId');
+      const message = document.getElementById('levelMessage');
+      const button = document.getElementById('searchLevelButton');
+
+      const publicId = Number(idInput.value);
+
+      document.getElementById('levelUserInfo')
+        .classList.add('hidden');
+
+      selectedUserId = null;
+      selectedCurrentLevel = null;
+
+      if (!Number.isSafeInteger(publicId) || publicId < 1) {
+        message.textContent = 'اكتب ID صحيحًا أولًا.';
+        return;
+      }
+
+      button.disabled = true;
+      message.textContent = 'جاري البحث...';
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('profiles')
+          .select('public_id, display_name, username, level')
+          .eq('public_id', publicId)
+          .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+          message.textContent = 'لم يتم العثور على هذا المستخدم.';
+          return;
+        }
+
+        selectedUserId = Number(data.public_id);
+        selectedCurrentLevel = Number(data.level || 1);
+
+        document.getElementById('foundUserName').textContent =
+          data.display_name || data.username || 'غير محدد';
+
+        document.getElementById('foundUserId').textContent =
+          data.public_id;
+
+        document.getElementById('currentUserLevel').textContent =
+          'Lv.' + selectedCurrentLevel;
+
+        document.getElementById('newUserLevel').value =
+          selectedCurrentLevel;
+
+        document.getElementById('levelUserInfo')
+          .classList.remove('hidden');
+
+        message.textContent = 'تم العثور على المستخدم بنجاح.';
+      } catch (error) {
+        message.textContent =
+          'حدث خطأ أثناء البحث: ' +
+          (error?.message || String(error));
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function saveUserLevel() {
+      const message = document.getElementById('levelMessage');
+      const button = document.getElementById('saveLevelButton');
+
+      const newLevel = Number(
+        document.getElementById('newUserLevel').value
+      );
+
+      if (!selectedUserId) {
+        message.textContent = 'ابحث عن مستخدم أولًا.';
+        return;
+      }
+
+      if (!Number.isSafeInteger(newLevel) || newLevel < 1) {
+        message.textContent = 'اكتب مستوى صحيحًا يبدأ من 1.';
+        return;
+      }
+
+      if (newLevel === selectedCurrentLevel) {
+        message.textContent = 'هذا هو المستوى الحالي بالفعل.';
+        return;
+      }
+
+      button.disabled = true;
+      message.textContent = 'جاري حفظ المستوى...';
+
+      try {
+        const { data, error } = await supabaseClient.rpc(
+          'admin_set_user_level',
+          {
+            p_public_id: selectedUserId,
+            p_level: newLevel
+          }
+        );
+
+        if (error) throw error;
+
+        selectedCurrentLevel = newLevel;
+
+        document.getElementById('currentUserLevel').textContent =
+          'Lv.' + newLevel;
+
+        message.textContent =
+          data || 'تم تحديث مستوى المستخدم بنجاح.';
+      } catch (error) {
+        message.textContent =
+          'فشل حفظ المستوى: ' +
+          (error?.message || String(error));
+      } finally {
+        button.disabled = false;
+      }
     }
 
     supabaseClient.auth.onAuthStateChange((_event, session) => {
@@ -332,22 +547,23 @@
       showScreen('loadingScreen');
 
       try {
-        const { data, error } = await supabaseClient.auth.getSession();
+        const { data, error } =
+          await supabaseClient.auth.getSession();
 
         if (error) {
-          showLogin('تعذر قراءة جلسة الدخول: ' + error.message);
+          showLogin(
+            'تعذر قراءة جلسة الدخول: ' + error.message
+          );
           return;
         }
 
         await verifySession(data.session);
       } catch (error) {
         showLogin(
-          'حدث خطأ أثناء بدء التطبيق: ' + (error?.message || String(error))
+          'حدث خطأ أثناء بدء التطبيق: ' +
+          (error?.message || String(error))
         );
       }
     }
 
     startApp();
-  </script>
-</body>
-</html>

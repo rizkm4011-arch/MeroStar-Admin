@@ -76,6 +76,11 @@
       color: white;
     }
 
+    button.danger {
+      background: #a83e4b;
+      color: white;
+    }
+
     button:disabled {
       opacity: 0.6;
       cursor: wait;
@@ -167,7 +172,8 @@
       padding: 20px 5px;
       line-height: 1.8;
     }
-        .users-list {
+
+    .users-list {
       margin-top: 15px;
     }
 
@@ -180,6 +186,28 @@
     .users-actions button {
       flex: 1;
       min-width: 120px;
+    }
+
+    .agency-card {
+      background: #101522;
+      border: 1px solid #344158;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 12px;
+      line-height: 2;
+      overflow-wrap: anywhere;
+    }
+
+    .agency-card strong {
+      color: #e6b94f;
+    }
+
+    .agency-status {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 7px;
+      background: #26364d;
+      margin-top: 5px;
     }
 
     @media (max-width: 480px) {
@@ -195,8 +223,7 @@
 </head>
 
 <body>
-
-  <section id="loginScreen" class="screen center active">
+    <section id="loginScreen" class="screen center active">
     <div class="card panel" style="max-width:420px;text-align:center">
       <div class="symbol">⭐</div>
       <h1>MeroStar</h1>
@@ -273,6 +300,11 @@
           <div class="symbol">📋</div>
           <h3>سجل العمليات</h3>
         </div>
+
+        <div class="card menu-card" onclick="showPage('الوكالات')">
+          <div class="symbol">🏢</div>
+          <h3>الوكالات</h3>
+        </div>
       </div>
 
       <div id="pageContent" class="card hidden">
@@ -348,6 +380,63 @@
 
         </div>
 
+        <!-- قسم الوكالات -->
+        <div id="agenciesTools" class="hidden">
+
+          <h3>🏢 إنشاء وكالة جديدة</h3>
+
+          <label for="agencyName">اسم الوكالة</label>
+          <input
+            id="agencyName"
+            type="text"
+            placeholder="اكتب اسم الوكالة"
+          >
+
+          <label for="agencyOwnerId">ID مالك الوكالة</label>
+          <input
+            id="agencyOwnerId"
+            type="number"
+            placeholder="اكتب ID المستخدم"
+          >
+
+          <button
+            id="createAgencyButton"
+            onclick="createAgency()"
+          >
+            إنشاء الوكالة
+          </button>
+
+          <div id="agencyOwnerInfo" class="user-info hidden">
+            <div>اسم المستخدم: <strong id="agencyOwnerName"></strong></div>
+            <div>ID: <strong id="agencyOwnerFoundId"></strong></div>
+          </div>
+
+          <p id="agencyMessage" class="status"></p>
+
+          <div class="divider"></div>
+
+          <h3>قائمة الوكالات</h3>
+
+          <button
+            id="loadAgenciesButton"
+            class="secondary"
+            onclick="loadAgencies()"
+          >
+            🔄 تحديث قائمة الوكالات
+          </button>
+
+          <div id="agenciesCount" class="users-count">
+            عدد الوكالات: 0
+          </div>
+
+          <div id="agenciesList" class="users-list">
+            <div class="empty-message">
+              اضغط تحديث قائمة الوكالات لعرض الوكالات.
+            </div>
+          </div>
+
+        </div>
+
         <button class="secondary" onclick="closePage()">
           رجوع
         </button>
@@ -388,6 +477,8 @@
     let selectedUserId = null;
     let selectedCurrentLevel = null;
     let allUsers = [];
+    let allAgencies = [];
+    let selectedAgencyOwner = null;
         function showScreen(screenId) {
       screens.forEach(id => {
         document.getElementById(id).classList.remove('active');
@@ -497,6 +588,7 @@
 
       const isLevels = title === 'المستويات';
       const isUsers = title === 'إدارة المستخدمين';
+      const isAgencies = title === 'الوكالات';
 
       document.getElementById('levelsTools')
         .classList.toggle('hidden', !isLevels);
@@ -504,8 +596,14 @@
       document.getElementById('usersTools')
         .classList.toggle('hidden', !isUsers);
 
+      document.getElementById('agenciesTools')
+        .classList.toggle('hidden', !isAgencies);
+
       document.getElementById('pageDescription')
-        .classList.toggle('hidden', isLevels || isUsers);
+        .classList.toggle(
+          'hidden',
+          isLevels || isUsers || isAgencies
+        );
 
       document.getElementById('pageContent')
         .classList.remove('hidden');
@@ -520,14 +618,20 @@
         document.getElementById('searchUsers').value = '';
         loadUsers();
       }
+
+      if (isAgencies) {
+        document.getElementById('agencyMessage').textContent = '';
+        document.getElementById('agencyOwnerInfo')
+          .classList.add('hidden');
+        loadAgencies();
+      }
     }
 
     function closePage() {
       document.getElementById('pageContent')
         .classList.add('hidden');
     }
-
-    async function loadUsers() {
+        async function loadUsers() {
       const button = document.getElementById('loadUsersButton');
       const message = document.getElementById('usersMessage');
       const list = document.getElementById('usersList');
@@ -557,8 +661,9 @@
       } finally {
         button.disabled = false;
       }
-          }
-        function filterUsers() {
+    }
+
+    function filterUsers() {
       const search = document.getElementById('searchUsers')
         .value.trim().toLowerCase();
 
@@ -696,9 +801,236 @@
       } finally {
         button.disabled = false;
       }
+                               }
+        async function createAgency() {
+      const nameInput = document.getElementById('agencyName');
+      const ownerInput = document.getElementById('agencyOwnerId');
+      const message = document.getElementById('agencyMessage');
+      const button = document.getElementById('createAgencyButton');
+
+      const name = nameInput.value.trim();
+      const ownerId = Number(ownerInput.value);
+
+      if (!name) {
+        message.textContent = 'اكتب اسم الوكالة أولًا.';
+        return;
+      }
+
+      if (!Number.isSafeInteger(ownerId) || ownerId < 1) {
+        message.textContent = 'اكتب ID صحيحًا لمالك الوكالة.';
+        return;
+      }
+
+      button.disabled = true;
+      message.textContent = 'جاري التحقق من المستخدم...';
+
+      try {
+        const { data: owner, error: ownerError } =
+          await supabaseClient
+            .from('profiles')
+            .select('public_id, display_name, username')
+            .eq('public_id', ownerId)
+            .maybeSingle();
+
+        if (ownerError) throw ownerError;
+
+        if (!owner) {
+          message.textContent = 'لم يتم العثور على المستخدم بهذا ID.';
+          return;
+        }
+
+        document.getElementById('agencyOwnerName').textContent =
+          owner.display_name || owner.username || 'غير محدد';
+
+        document.getElementById('agencyOwnerFoundId').textContent =
+          owner.public_id;
+
+        document.getElementById('agencyOwnerInfo')
+          .classList.remove('hidden');
+
+        message.textContent = 'تم العثور على المستخدم. جاري إنشاء الوكالة...';
+
+        const { error: insertError } = await supabaseClient
+          .from('agencies')
+          .insert({
+            name: name,
+            owner_public_id: owner.public_id,
+            is_active: true
+          });
+
+        if (insertError) throw insertError;
+
+        message.textContent = 'تم إنشاء الوكالة وتعيين مالكها بنجاح.';
+
+        nameInput.value = '';
+        ownerInput.value = '';
+
+        await loadAgencies();
+
+      } catch (error) {
+        message.textContent =
+          'تعذر إنشاء الوكالة: ' +
+          (error?.message || String(error));
+      } finally {
+        button.disabled = false;
+      }
     }
 
-    async function saveUserLevel() {
+    async function loadAgencies() {
+      const button = document.getElementById('loadAgenciesButton');
+      const list = document.getElementById('agenciesList');
+      const count = document.getElementById('agenciesCount');
+      const message = document.getElementById('agencyMessage');
+
+      button.disabled = true;
+      list.replaceChildren();
+
+      const loading = document.createElement('div');
+      loading.className = 'empty-message';
+      loading.textContent = 'جاري تحميل الوكالات...';
+      list.appendChild(loading);
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('agencies')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        allAgencies = data || [];
+
+        count.textContent = 'عدد الوكالات: ' + allAgencies.length;
+
+        list.replaceChildren();
+
+        if (!allAgencies.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-message';
+          empty.textContent = 'لا توجد وكالات مسجلة حتى الآن.';
+          list.appendChild(empty);
+          return;
+        }
+
+        allAgencies.forEach(agency => {
+          const card = document.createElement('div');
+          card.className = 'agency-card';
+
+          const name = document.createElement('div');
+          name.innerHTML = '<strong>اسم الوكالة:</strong> ';
+          name.appendChild(document.createTextNode(agency.name));
+
+          const owner = document.createElement('div');
+          owner.innerHTML = '<strong>Owner ID:</strong> ';
+          owner.appendChild(
+            document.createTextNode(
+              agency.owner_public_id ?? 'غير معين'
+            )
+          );
+
+          const status = document.createElement('div');
+          status.className = 'agency-status';
+          status.textContent = agency.is_active
+            ? 'الحالة: مفتوحة'
+            : 'الحالة: مغلقة';
+
+          const toggleButton = document.createElement('button');
+          toggleButton.className = 'secondary';
+          toggleButton.textContent = agency.is_active
+            ? 'إغلاق الوكالة'
+            : 'إعادة فتح الوكالة';
+
+          toggleButton.onclick = () =>
+            toggleAgencyStatus(agency.id, !agency.is_active);
+
+          const deleteButton = document.createElement('button');
+          deleteButton.className = 'danger';
+          deleteButton.textContent = 'حذف الوكالة';
+
+          deleteButton.onclick = () =>
+            deleteAgency(agency.id, agency.name);
+
+          card.append(
+            name,
+            owner,
+            status,
+            toggleButton,
+            deleteButton
+          );
+
+          list.appendChild(card);
+        });
+
+      } catch (error) {
+        list.replaceChildren();
+
+        const errorBox = document.createElement('div');
+        errorBox.className = 'empty-message';
+        errorBox.textContent =
+          'تعذر تحميل الوكالات: ' +
+          (error?.message || String(error));
+
+        list.appendChild(errorBox);
+
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function toggleAgencyStatus(agencyId, newStatus) {
+      const action = newStatus ? 'إعادة فتح' : 'إغلاق';
+
+      if (!confirm('هل تريد ' + action + ' هذه الوكالة؟')) {
+        return;
+      }
+
+      try {
+        const { error } = await supabaseClient
+          .from('agencies')
+          .update({ is_active: newStatus })
+          .eq('id', agencyId);
+
+        if (error) throw error;
+
+        document.getElementById('agencyMessage').textContent =
+          newStatus
+            ? 'تم إعادة فتح الوكالة.'
+            : 'تم إغلاق الوكالة.';
+
+        await loadAgencies();
+
+      } catch (error) {
+        document.getElementById('agencyMessage').textContent =
+          'تعذر تغيير حالة الوكالة: ' +
+          (error?.message || String(error));
+      }
+    }
+
+    async function deleteAgency(agencyId, agencyName) {
+      if (!confirm('هل أنت متأكد من حذف وكالة "' + agencyName + '"؟')) {
+        return;
+      }
+
+      try {
+        const { error } = await supabaseClient
+          .from('agencies')
+          .delete()
+          .eq('id', agencyId);
+
+        if (error) throw error;
+
+        document.getElementById('agencyMessage').textContent =
+          'تم حذف الوكالة بنجاح.';
+
+        await loadAgencies();
+
+      } catch (error) {
+        document.getElementById('agencyMessage').textContent =
+          'تعذر حذف الوكالة: ' +
+          (error?.message || String(error));
+      }
+    }
+        async function saveUserLevel() {
       const message = document.getElementById('levelMessage');
       const button = document.getElementById('saveLevelButton');
 
@@ -742,10 +1074,12 @@
 
         message.textContent =
           data || 'تم تحديث مستوى المستخدم بنجاح.';
+
       } catch (error) {
         message.textContent =
           'فشل حفظ المستوى: ' +
           (error?.message || String(error));
+
       } finally {
         button.disabled = false;
       }
@@ -772,6 +1106,7 @@
         }
 
         await verifySession(data.session);
+
       } catch (error) {
         showLogin(
           'حدث خطأ أثناء بدء التطبيق: ' +

@@ -1098,6 +1098,47 @@ if (title === 'إدارة الغرف') {
       button.disabled = false;
     }
   }
+async function loadRooms() {
+  const list = document.getElementById('roomsList');
+  const count = document.getElementById('roomsCount');
+  const message = document.getElementById('roomsMessage');
+
+  if (!list) return;
+
+  list.innerHTML = '<p>جاري تحميل الغرف...</p>';
+  if (message) message.textContent = '';
+
+  try {
+    const { data, error } = await supabaseClient
+      .from('rooms')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    if (count) {
+      count.textContent = 'عدد الغرف: ' + (data ? data.length : 0);
+    }
+
+    if (!data || data.length === 0) {
+      list.innerHTML = '<p>لا توجد غرف حتى الآن.</p>';
+      return;
+    }
+
+    list.innerHTML = data.map(room => `
+      <div class="user-card">
+        <strong>${escapeHTML(room.title || 'غرفة بدون اسم')}</strong>
+        <div>الحالة: ${room.is_active ? 'مفتوحة' : 'مغلقة'}</div>
+        <div>المالك: ${room.owner_id ? escapeHTML(room.owner_id) : 'غير محدد'}</div>
+      </div>
+    `).join('');
+
+  } catch (error) {
+    list.innerHTML =
+      '<p>حدث خطأ أثناء تحميل الغرف: ' +
+      escapeHTML(error.message) + '</p>';
+  }
+}
 
   async function loadAgencies() {
     const list = document.getElementById('agenciesList');

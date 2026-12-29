@@ -6,7 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MeroStar Admin</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<script>
+const _origCreateClient = supabase.createClient;
+supabase.createClient = function (...args) {
+  const client = _origCreateClient(...args);
+  const _origOAuth = client.auth.signInWithOAuth.bind(client.auth);
+  client.auth.signInWithOAuth = function (opts = {}) {
+    opts.options = opts.options || {};
+    opts.options.redirectTo = 'https://rizkm4011-arch.github.io/MeroStar-Admin/';
+    return _origOAuth(opts);
+  };
+  return client;
+};
+</script>
   <style>
     * {
       box-sizing: border-box;

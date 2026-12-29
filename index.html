@@ -1032,7 +1032,7 @@ flex: 0 0 78px;
     );
 
     const newUserLevel = Number(
-      document.getElementById('newLevel').value.trim()
+      document.getElementById('newUserLevel').value.trim()
     );
 
     const message = document.getElementById('levelMessage');
@@ -1043,7 +1043,7 @@ flex: 0 0 78px;
       return;
     }
 
-    if (!Number.isSafeInteger(newLevel) || newLevel < 1) {
+    if (!Number.isSafeInteger(newUserLevel) || newLevel < 1) {
       message.textContent = 'اكتب مستوى صحيحًا.';
       return;
     }
@@ -1056,14 +1056,14 @@ flex: 0 0 78px;
         'admin_set_user_level',
         {
           p_public_id: publicId,
-          p_level: newLevel
+          p_level: newUserLevel
         }
       );
 
       if (error) throw error;
 
       document.getElementById('currentUserLevel').textContent =
-        newLevel;
+        newUserLevel;
 
       message.textContent = 'تم تحديث مستوى المستخدم بنجاح.';
     } catch (error) {

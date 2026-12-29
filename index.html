@@ -839,6 +839,7 @@ flex: 0 0 78px;
 
     const sections = [
       'levelsTools',
+      'roomsTools',
       'usersTools',
       'agenciesTools',
       'bansTools',
@@ -857,6 +858,7 @@ flex: 0 0 78px;
 
     const sectionMap = {
       'المستويات': 'levelsTools',
+      'إدارة الغرف': 'roomsTools',
       'إدارة المستخدمين': 'usersTools',
       'الوكالات': 'agenciesTools',
       'إدارة الحظر': 'bansTools',
@@ -887,6 +889,9 @@ flex: 0 0 78px;
       loadAnnouncements();
     }
 
+if (title === 'إدارة الغرف') {
+  loadRooms();
+}
     if (title === 'المعرف المميز') {
       loadSpecialIds();
     }

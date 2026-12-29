@@ -143,18 +143,19 @@ supabase.createClient = function (...args) {
     /* بطاقات الأقسام */
 
     .section-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin: 15px 0 20px;
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      margin: 10px 0 14px;
     }
 
     .menu-card {
       background: #1c2638;
       border: 1px solid #344158;
       border-radius: 13px;
-      padding: 13px 6px;
-      min-height: 105px;
+      padding: 8px 4px;
+      min-height: 72px;
+flex: 0 0 78px;
       text-align: center;
       cursor: pointer;
       transition: .2s;
@@ -173,12 +174,12 @@ supabase.createClient = function (...args) {
       background: #293750;
     }
 
-    .menu-card h3 {
+    font-size: 11px;
       font-size: 13px;
       margin: 5px 0 0;
     }
 
-    .symbol {
+    font-size: 20px;
       font-size: 27px;
       margin-bottom: 5px;
     }

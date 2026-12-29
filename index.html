@@ -981,7 +981,7 @@ flex: 0 0 78px;
     })[char]);
   }
     async function searchLevelUser() {
-    const input = document.getElementById('levelPublicId');
+    const input = document.getElementById('searchPublicId');
     const message = document.getElementById('levelMessage');
     const info = document.getElementById('levelUserInfo');
 
@@ -1010,13 +1010,13 @@ flex: 0 0 78px;
         return;
       }
 
-      document.getElementById('levelUserName').textContent =
+      document.getElementById('foundUserName').textContent =
         data.display_name || data.username || 'بدون اسم';
 
-      document.getElementById('levelUserId').textContent =
+      document.getElementById('foundUserId').textContent =
         data.public_id;
 
-      document.getElementById('currentLevel').textContent =
+      document.getElementById('currentUserLevel').textContent =
         data.level ?? 1;
 
       info.classList.remove('hidden');
@@ -1028,10 +1028,10 @@ flex: 0 0 78px;
 
   async function saveUserLevel() {
     const publicId = Number(
-      document.getElementById('levelPublicId').value.trim()
+      document.getElementById('searchPublicId').value.trim()
     );
 
-    const newLevel = Number(
+    const newUserLevel = Number(
       document.getElementById('newLevel').value.trim()
     );
 
@@ -1062,7 +1062,7 @@ flex: 0 0 78px;
 
       if (error) throw error;
 
-      document.getElementById('currentLevel').textContent =
+      document.getElementById('currentUserLevel').textContent =
         newLevel;
 
       message.textContent = 'تم تحديث مستوى المستخدم بنجاح.';

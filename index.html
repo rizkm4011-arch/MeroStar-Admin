@@ -918,7 +918,8 @@ flex: 0 0 78px;
       'المعرف المميز': 'specialIdTools'
     };
 
-    const sectionId = sectionMap[title];
+    let sectionId = sectionMap[title];
+if (!sectionId && title.includes('إطارات')) sectionId = 'framesTools';
 
     if (sectionId) {
       document.getElementById(sectionId).classList.remove('hidden');

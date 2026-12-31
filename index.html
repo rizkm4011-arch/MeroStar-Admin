@@ -1129,6 +1129,7 @@ async function loadRooms() {
       <div class="user-card">
         <strong>${escapeHTML(room.title || 'غرفة بدون اسم')}</strong>
         <div>الحالة: ${room.is_active ? 'مفتوحة' : 'مغلقة'}</div>
+        <div>المتواجدون الآن: ${room.members_count ?? 0}</div>
         <div>المالك: ${room.owner_id ? escapeHTML(room.owner_id) : 'غير محدد'}</div>
       </div>
     `).join('');

@@ -674,11 +674,25 @@ flex: 0 0 78px;
         <div id="framesTools" class="hidden">
           <h3>🖼️ إدارة الإطارات</h3>
 
-          <div class="inactive-note">
-            هذا القسم قيد التجهيز وغير مفعل حاليًا.
-            سيتم لاحقًا إضافة الإطارات وربطها بحسابات المستخدمين
-            والتحكم في تفعيلها وإيقافها.
-          </div>
+          <label>ID المستخدم العام</label>
+<input id="framePublicId" type="number"
+  placeholder="اكتب ID المستخدم">
+
+<button onclick="sendFrameById('founder')">
+  <img src="https://oywbtdrlvhqdlaufiwnk.supabase.co/storage/v1/object/public/frames/Meta_AI_founder_frame_20261231_094649.png" style="width:90px;display:block;margin:0 auto 8px;">
+  إرسال إطار المؤسس
+</button>
+
+<button onclick="sendFrameById('general')">
+  <img src="https://oywbtdrlvhqdlaufiwnk.supabase.co/storage/v1/object/public/frames/Meta_AI_general_admin_frame_20261231_093924.png" style="width:90px;display:block;margin:0 auto 8px;">
+  إرسال إطار الإدارة العامة
+</button>
+
+<button class="secondary" onclick="sendFrameById('remove')">
+  إزالة الإطار
+</button>
+
+<p id="frameSectionMessage" class="status"></p>
         </div>
 
         <!-- المعرف المميز -->
@@ -1157,6 +1171,49 @@ if (title === 'إدارة الغرف') {
 
   frameMessage.textContent =
     frameType === 'none'
+      ? 'تمت إزالة الإطار بنجاح ✅'
+      : 'تم إرسال الإطار بنجاح ✅';
+}
+async function sendFrameById(frameType) {
+  const frameSectionMessage =
+    document.getElementById('frameSectionMessage');
+
+  const publicId = Number(
+    document.getElementById('framePublicId').value.trim()
+  );
+
+  const frames = {
+    founder:
+      'https://oywbtdrlvhqdlaufiwnk.supabase.co/storage/v1/object/public/frames/Meta_AI_founder_frame_20261231_094649.png',
+    general:
+      'https://oywbtdrlvhqdlaufiwnk.supabase.co/storage/v1/object/public/frames/Meta_AI_general_admin_frame_20261231_093924.png',
+    remove: ''
+  };
+
+  if (!Number.isSafeInteger(publicId) || publicId <= 0) {
+    frameSectionMessage.textContent =
+      'اكتب ID المستخدم الأول';
+    return;
+  }
+
+  frameSectionMessage.textContent = 'جاري إرسال الإطار...';
+
+  const { error } = await supabaseClient.rpc(
+    'admin_set_user_frame',
+    {
+      p_public_id: publicId,
+      p_frame_url: frames[frameType]
+    }
+  );
+
+  if (error) {
+    frameSectionMessage.textContent =
+      'حصل خطأ: ' + error.message;
+    return;
+  }
+
+  frameSectionMessage.textContent =
+    frameType === 'remove'
       ? 'تمت إزالة الإطار بنجاح ✅'
       : 'تم إرسال الإطار بنجاح ✅';
 }

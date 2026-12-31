@@ -464,6 +464,23 @@ flex: 0 0 78px;
             <button id="saveLevelButton" onclick="saveUserLevel()">
               حفظ المستوى الجديد
             </button>
+            <label>إرسال إطار للمستخدم</label>
+
+<button type="button" onclick="sendUserFrame('founder')">
+  <img src="https://oywbtdrlvhqdlaufiwnk.supabase.co/storage/v1/object/public/frames/Meta_AI_founder_frame_20261231_094649.png" alt="إطار المؤسس" style="width:80px;height:80px;object-fit:contain;display:block;margin:0 auto;">
+  إرسال إطار المؤسس
+</button>
+
+<button type="button" onclick="sendUserFrame('generalAdmin')">
+  <img src="https://oywbtdrlvhqdlaufiwnk.supabase.co/storage/v1/object/public/frames/Meta_AI_general_admin_frame_20261231_093924.png" alt="إطار الإدارة العامة" style="width:80px;height:80px;object-fit:contain;display:block;margin:0 auto;">
+  إرسال إطار الإدارة العامة
+</button>
+
+<button type="button" onclick="sendUserFrame('none')">
+  إزالة الإطار
+</button>
+
+<p id="frameMessage" class="status"></p>
           </div>
 
           <p id="levelMessage" class="status"></p>
@@ -1098,6 +1115,52 @@ if (title === 'إدارة الغرف') {
       button.disabled = false;
     }
   }
+
+  async function sendUserFrame(frameType) {
+  const frameMessage =
+    document.getElementById('frameMessage');
+
+  const publicId = Number(
+    document.getElementById('foundUserId')
+      .textContent.trim()
+  );
+
+  const frames = {
+    founder:
+      'https://oywbtdrlvhqdlaufiwnk.supabase.co/storage/v1/object/public/frames/Meta_AI_founder_frame_20261231_094649.png',
+    generalAdmin:
+      'https://oywbtdrlvhqdlaufiwnk.supabase.co/storage/v1/object/public/frames/Meta_AI_general_admin_frame_20261231_093924.png',
+    none: ''
+  };
+
+  if (!Number.isSafeInteger(publicId) || publicId <= 0) {
+    frameMessage.textContent =
+      'ابحث عن المستخدم الأول';
+    return;
+  }
+
+  frameMessage.textContent = 'جاري إرسال الإطار...';
+
+  const { error } = await supabaseClient.rpc(
+    'admin_set_user_frame',
+    {
+      p_public_id: publicId,
+      p_frame_url: frames[frameType]
+    }
+  );
+
+  if (error) {
+    frameMessage.textContent =
+      'حصل خطأ: ' + error.message;
+    return;
+  }
+
+  frameMessage.textContent =
+    frameType === 'none'
+      ? 'تمت إزالة الإطار بنجاح ✅'
+      : 'تم إرسال الإطار بنجاح ✅';
+}
+
 async function loadRooms() {
   const list = document.getElementById('roomsList');
   const count = document.getElementById('roomsCount');

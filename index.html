@@ -1235,7 +1235,122 @@ async function sendFrameById(frameType) {
       : 'تم إرسال الإطار بنجاح ✅';
 }
 
-async function uploadAndSendFrame() {
+async function uploadFrameToLibrary() {
+  const msg = document.getElementById('frameSectionMessage');
+  const file = document.getElementById('frameFile').files[0];
+
+  if (!file) {
+    msg.textContent = 'اختر ملف الإطار الأول';
+    return;
+  }
+
+  msg.textContent = 'جاري رفع الإطار للمكتبة...';
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const path = Date.now() + '_' + safeName;
+
+  const { error } = await supabaseClient.storage
+    .from('frames')
+    .upload(path, file, { upsert: false });
+
+  if (error) {
+    msg.textContent = 'حصل خطأ: ' + error.message;
+    return;
+  }
+
+  msg.textContent = 'تم حفظ الإطار في المكتبة ✅';
+  loadFramesLibrary();
+}
+
+async function loadFramesLibrary() {
+  const msg = document.getElementById('frameSectionMessage');
+
+  let box = document.getElementById('framesLibrary');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'framesLibrary';
+    msg.after(box);
+  }
+
+  msg.textContent = 'جاري تحميل مكتبة الإطارات...';
+  box.innerHTML = '';
+
+  const { data, error } = await supabaseClient.storage
+    .from('frames')
+    .list('', { limit: 100, sortBy: { column: 'created_at', order: 'desc' } });
+
+  if (error) {
+    msg.textContent = 'حصل خطأ: ' + error.message;
+    return;
+  }
+
+  const files = (data || []).filter(f =>
+    /\.(png|jpg|jpeg|webp)$/i.test(f.name)
+  );
+
+  if (!files.length) {
+    msg.textContent = 'المكتبة فاضية لسه';
+    return;
+  }
+
+  msg.textContent = 'عدد الإطارات في المكتبة: ' + files.length;
+
+  files.forEach(f => {
+    const { data: pub } = supabaseClient.storage
+      .from('frames')
+      .getPublicUrl(f.name);
+
+    const card = document.createElement('div');
+    card.style.cssText = 'background:#1b2436;border-radius:14px;padding:14px;margin:12px 0;text-align:center;';
+
+    const img = document.createElement('img');
+    img.src = pub.publicUrl;
+    img.style.cssText = 'width:130px;height:130px;object-fit:contain;display:block;margin:0 auto 10px;';
+
+    const name = document.createElement('div');
+    name.textContent = f.name;
+    name.style.cssText = 'color:#fff;font-size:13px;word-break:break-all;margin-bottom:10px;';
+
+    const btn = document.createElement('button');
+    btn.textContent = 'إرسال الإطار ده';
+    btn.style.cssText = 'width:100%;padding:14px;border:0;border-radius:12px;background:#e8b93e;font-weight:bold;font-size:16px;';
+    btn.onclick = () => sendLibraryFrame(pub.publicUrl);
+
+    card.appendChild(img);
+    card.appendChild(name);
+    card.appendChild(btn);
+    box.appendChild(card);
+  });
+}
+
+async function sendLibraryFrame(frameUrl) {
+  const msg = document.getElementById('frameSectionMessage');
+  const publicId = Number(
+    document.getElementById('framePublicId').value.trim()
+  );
+
+  if (!Number.isSafeInteger(publicId) || publicId <= 0) {
+    msg.textContent = 'اكتب ID المستخدم الأول';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  msg.textContent = 'جاري إرسال الإطار...';
+
+  const { error } = await supabaseClient.rpc(
+    'admin_set_user_frame',
+    {
+      p_public_id: publicId,
+      p_frame_url: frameUrl
+    }
+  );
+
+  msg.textContent = error
+    ? 'حصل خطأ: ' + error.message
+    : 'تم إرسال الإطار بنجاح ✅';
+}
+
+  async function uploadAndSendFrame() {
   const frameSectionMessage =
     document.getElementById('frameSectionMessage');
 

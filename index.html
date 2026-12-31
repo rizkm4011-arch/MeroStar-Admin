@@ -922,8 +922,14 @@ flex: 0 0 78px;
 if (!sectionId && title.includes('إطارات')) sectionId = 'framesTools';
 
     if (sectionId) {
-      document.getElementById(sectionId).classList.remove('hidden');
-document.getElementById(sectionId).style.display = 'block';
+  const sectionElement = document.getElementById(sectionId);
+  if (sectionElement) {
+    if (sectionId === 'framesTools') pageContent.appendChild(sectionElement);
+    sectionElement.classList.remove('hidden');
+    sectionElement.style.setProperty('display', 'block', 'important');
+    sectionElement.style.setProperty('visibility', 'visible', 'important');
+    sectionElement.style.setProperty('opacity', '1', 'important');
+  }
     }
 
     if (title === 'إدارة المستخدمين') {

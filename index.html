@@ -1231,7 +1231,71 @@ async function sendFrameById(frameType) {
       : 'تم إرسال الإطار بنجاح ✅';
 }
 
-async function loadRooms() {
+async function uploadAndSendFrame() {
+  const frameSectionMessage =
+    document.getElementById('frameSectionMessage');
+
+  const publicId = Number(
+    document.getElementById('framePublicId').value.trim()
+  );
+
+  const file =
+    document.getElementById('frameFile').files[0];
+
+  if (!Number.isSafeInteger(publicId) || publicId <= 0) {
+    frameSectionMessage.textContent =
+      'اكتب ID المستخدم الأول';
+    return;
+  }
+
+  if (!file) {
+    frameSectionMessage.textContent =
+      'اختار صورة الإطار الأول';
+    return;
+  }
+
+  frameSectionMessage.textContent = 'جاري رفع الإطار...';
+
+  const safeName =
+    file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+
+  const path =
+    'frame_' + Date.now() + '_' + safeName;
+
+  const { error: uploadError } =
+    await supabaseClient.storage
+      .from('frames')
+      .upload(path, file, {
+        contentType: file.type,
+        upsert: false
+      });
+
+  if (uploadError) {
+    frameSectionMessage.textContent =
+      'حصل خطأ في الرفع: ' + uploadError.message;
+    return;
+  }
+
+  const { data } = supabaseClient.storage
+    .from('frames')
+    .getPublicUrl(path);
+
+  frameSectionMessage.textContent =
+    'تم الرفع، جاري إرسال الإطار...';
+
+  const { error } = await supabaseClient.rpc(
+    'admin_set_user_frame',
+    {
+      p_public_id: publicId,
+      p_frame_url: data.publicUrl
+    }
+  );
+
+  frameSectionMessage.textContent = error
+    ? 'حصل خطأ: ' + error.message
+    : 'تم رفع وإرسال الإطار بنجاح ✅';
+}
+  async function loadRooms() {
   const list = document.getElementById('roomsList');
   const count = document.getElementById('roomsCount');
   const message = document.getElementById('roomsMessage');

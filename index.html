@@ -694,9 +694,13 @@ flex: 0 0 78px;
 
 <label>رفع إطار جديد</label>
 <input id="frameFile" type="file" accept="image/*">
-<button onclick="uploadAndSendFrame()">
-رفع الإطار الجديد وإرساله
+<button onclick="uploadFrameToLibrary()">
+رفع وحفظ في مكتبة الإطارات
 </button>
+<button onclick="loadFramesLibrary()">
+عرض / تحديث مكتبة الإطارات
+</button>
+<div id="framesLibrary"></div>
           <p id="frameSectionMessage" class="status"></p>
         </div>
 

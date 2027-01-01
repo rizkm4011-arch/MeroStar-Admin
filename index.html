@@ -1084,7 +1084,7 @@ if (title === 'إدارة الغرف') {
     try {
       const { data, error } = await supabaseClient
         .from('profiles')
-        .select('public_id, display_name, username, level')
+        .select('public_id, display_name, username, level, created_at, auth_provider')
         .eq('public_id', publicId)
         .maybeSingle();
 

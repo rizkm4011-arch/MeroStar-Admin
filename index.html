@@ -937,6 +937,7 @@ flex: 0 0 78px;
 
     const sections = [
       'levelsTools',
+      'userDataTools',
       'roomsTools',
       'usersTools',
       'agenciesTools',
@@ -958,6 +959,7 @@ element.style.setProperty('opacity', '0', 'important');
     });
 
     const sectionMap = {
+      'بيانات المستخدمين': 'userDataTools',
       'المستويات': 'levelsTools',
       'إدارة الغرف': 'roomsTools',
       'إدارة المستخدمين': 'usersTools',
@@ -1145,6 +1147,54 @@ document.getElementById('foundUserAuthProvider').textContent =
     } catch (error) {
       message.textContent = 'حدث خطأ: ' + error.message;
     }
+  }
+  async function searchUserData() {
+  const input = document.getElementById('searchUserDataId');
+  const message = document.getElementById('userDataMessage');
+  const info = document.getElementById('userDataInfo');
+
+  const publicId = Number(input.value.trim());
+
+  if (!Number.isSafeInteger(publicId) || publicId < 1) {
+    message.textContent = 'اكتب ID صحيح أولاً.';
+    info.classList.add('hidden');
+    return;
+  }
+
+  message.textContent = 'جاري البحث...';
+  info.classList.add('hidden');
+
+  try {
+    const { data, error } = await supabaseClient
+      .from('profiles')
+      .select('public_id, display_name, username, created_at, auth_provider')
+      .eq('public_id', publicId)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      message.textContent = 'لم يتم العثور على المستخدم.';
+      return;
+    }
+
+    document.getElementById('dataUserName').textContent =
+      data.display_name || data.username || 'بدون اسم';
+
+    document.getElementById('dataUserId').textContent =
+      data.public_id;
+
+    document.getElementById('dataUserCreatedAt').textContent =
+      data.created_at ? new Date(data.created_at).toLocaleString('ar-EG') : 'غير معروف';
+
+    document.getElementById('dataUserAuthProvider').textContent =
+      data.auth_provider || 'غير معروف';
+
+    info.classList.remove('hidden');
+    message.textContent = 'تم العثور على المستخدم.';
+  } catch (error) {
+    message.textContent = 'حدث خطأ: ' + error.message;
+  }
   }
 
   async function saveUserLevel() {

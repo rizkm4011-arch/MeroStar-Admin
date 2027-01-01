@@ -497,6 +497,30 @@ flex: 0 0 78px;
 
           <p id="levelMessage" class="status"></p>
         </div>
+        <!-- بيانات المستخدمين -->
+
+<div id="userDataTools" class="hidden">
+
+  <label>رقم ID المستخدم</label>
+  <input id="searchUserDataId" type="number"
+    placeholder="اكتب ID المستخدم">
+
+  <button id="searchUserDataButton" onclick="searchUserData()">
+    بحث عن المستخدم
+  </button>
+
+  <div id="userDataInfo" class="user-info hidden">
+    <div>اسم المستخدم: <strong id="dataUserName"></strong></div>
+    <div>ID: <strong id="dataUserId"></strong></div>
+    <div>تاريخ إنشاء الحساب: <strong id="dataUserCreatedAt"></strong></div>
+    <div>طريقة الدخول: <strong id="dataUserAuthProvider"></strong></div>
+    <div>نوع الجهاز: <strong id="dataUserPlatform">غير مسجل بعد</strong></div>
+    <div>آخر دخول: <strong id="dataUserLastLogin">غير مسجل بعد</strong></div>
+  </div>
+
+  <p id="userDataMessage" class="status"></p>
+
+</div>
 
         <!-- إدارة المستخدمين -->
 

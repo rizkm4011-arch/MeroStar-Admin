@@ -915,6 +915,9 @@ flex: 0 0 78px;
 
       if (element) {
         element.classList.add('hidden');
+        element.style.setProperty('display', 'none', 'important');
+element.style.setProperty('visibility', 'hidden', 'important');
+element.style.setProperty('opacity', '0', 'important');
       }
     });
 
@@ -931,6 +934,7 @@ flex: 0 0 78px;
 
     let sectionId = sectionMap[title];
 if (!sectionId && title.includes('إطارات')) sectionId = 'framesTools';
+    if (!sectionId && (title.includes('مشرف') || title.includes('أرصدة'))) sectionId = 'usersTools';
 
     if (sectionId) {
   const sectionElement = document.getElementById(sectionId);
@@ -946,6 +950,7 @@ if (!sectionId && title.includes('إطارات')) sectionId = 'framesTools';
     if (title === 'إدارة المستخدمين') {
       loadUsers();
     }
+    if (title.includes('مشرف') || title.includes('أرصدة')) loadUsers();
 
     if (title === 'الوكالات') {
       loadAgencies();

@@ -1106,6 +1106,11 @@ if (title === 'إدارة الغرف') {
 
       document.getElementById('currentUserLevel').textContent =
         data.level ?? 1;
+      document.getElementById('foundUserCreatedAt').textContent =
+  data.created_at ? new Date(data.created_at).toLocaleString('ar-EG') : 'غير معروف';
+
+document.getElementById('foundUserAuthProvider').textContent =
+  data.auth_provider || 'غير معروف';
 
       info.classList.remove('hidden');
       message.textContent = 'تم العثور على المستخدم.';

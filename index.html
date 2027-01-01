@@ -395,6 +395,36 @@ flex: 0 0 78px;
   font-size:13px;
   border-radius:10px;
 }
+    /* ===== Users Auto Open Layout ===== */
+#adminPanel{
+  align-items:flex-start !important;
+  justify-content:flex-start !important;
+  padding:0 !important;
+}
+#adminPanel .panel{
+  width:100%;
+  max-width:none;
+  margin:0;
+  min-height:100vh;
+  box-sizing:border-box;
+  padding-top:12px;
+  padding-bottom:12px;
+  padding-inline-end:12px;
+}
+#adminPanel .admin-header{
+  margin-top:0;
+}
+#adminPanel .users-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+#adminPanel .user-card{
+  padding:10px 8px;
+  font-size:12px;
+  border-radius:14px;
+  box-sizing:border-box;
+}
   </style>
 </head>
 
@@ -2311,5 +2341,16 @@ async function sendLibraryFrame(frameUrl) {
   );
 
 </script>
+  <script>
+let usersAutoOpened = false;
+setInterval(() => {
+  const panel = document.getElementById('adminPanel');
+  if (!usersAutoOpened && panel && panel.offsetParent !== null) {
+    usersAutoOpened = true;
+    const firstTab = document.querySelector('#adminPanel .menu-card');
+    showPage('users', firstTab);
+  }
+}, 500);
+  </script>
 </body>
 </html>

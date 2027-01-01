@@ -323,6 +323,56 @@ flex: 0 0 78px;
         font-size: 24px;
       }
     }
+    /* ===== Design 1: Side Tabs ===== */
+#adminPanel .panel{
+  padding-inline-start:104px;
+}
+#adminPanel .panel > h2{
+  display:none;
+}
+#adminPanel .section-grid{
+  position:fixed;
+  top:0;
+  bottom:0;
+  inset-inline-start:0;
+  width:92px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:14px 8px;
+  overflow-y:auto;
+  background:linear-gradient(180deg,#2b1245,#170a2e);
+  border-inline-end:2px solid #d4af37;
+  z-index:50;
+  box-sizing:border-box;
+}
+#adminPanel .menu-card{
+  min-height:72px;
+  padding:10px 4px;
+  border-radius:14px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(212,175,55,.35);
+  text-align:center;
+  cursor:pointer;
+  box-sizing:border-box;
+}
+#adminPanel .menu-card .symbol{
+  font-size:24px;
+  line-height:1.2;
+}
+#adminPanel .menu-card h3{
+  margin:4px 0 0;
+  font-size:11px;
+  line-height:1.3;
+  color:#fff;
+}
+#adminPanel .menu-card.active{
+  background:linear-gradient(180deg,#d4af37,#b8912a);
+  border-color:#f1d27a;
+}
+#adminPanel .menu-card.active h3{
+  color:#24103d;
+}
   </style>
 </head>
 
